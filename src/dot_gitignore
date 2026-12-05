@@ -1,47 +1,41 @@
-# Packages #
-############
+# Ignored in every repository: git's core.excludesfile, set in ~/.gitconfig.
 
-# It's better to unpack these files and commit the raw source because
-# git has its own built in compression methods.
+# Archives: commit the unpacked source; git compresses it better.
 *.7z
+*.gz
 *.jar
 *.rar
 *.zip
-*.gz
 
-# Logs and databases #
-######################
+# Logs and databases
 *.log
 *.sqlite
 
-# Compiled source #
-###################
+# Compiled files
+*.exe
 *.pyc
-.exe
 
-# OS generated files #
-######################
-Desktop.ini
+# macOS
+.AppleDouble
 .DS_Store
-
-# Thumbnails and Image Cache
-ehthumbs.db
-Thumbs.db
+.localized
+.LSOverride
 ._*
-
-# external disks
+Icon
 .Spotlight-V100
 .Trashes
 
-# Mac OS X
-.AppleDouble
-.localized
-.LSOverride
-Icon
+# Windows
+Desktop.ini
+ehthumbs.db
+Thumbs.db
 
 # Linux
 *~
 
 # Vim
-.swp
-.swo
+*.swo
+*.swp
+
+# Claude Code: each machine's own permissions and settings for a project
+**/.claude/settings.local.json
