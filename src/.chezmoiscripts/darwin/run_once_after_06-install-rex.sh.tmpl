@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+source "{{ .chezmoi.sourceDir }}/dot_local/lib/shell/utils.sh"
+
+set-strict-mode
+
+# Rex has no Homebrew cask, so install it once from its stable download. From
+# then on, Rex updates itself.
+REX_APP="/Applications/Rex.app"
+REX_DMG_URL="https://blob.superlogical.com/download/rex-app/stable/latest.dmg"
+# Superlogical's Apple team, which signs Rex.
+REX_TEAM_ID="AG92C3PT77"
+
+if [[ -d "$REX_APP" ]]; then
+  p-header green "Rex is already installed."
+  exit 0
+fi
+
+p-header white "Installing Rex..."
+
+work="$(mktemp -d)"
+trap 'hdiutil detach -quiet "$work/mount" 2>/dev/null || true; rm -rf "$work"' EXIT
+
+curl -fsSL "$REX_DMG_URL" -o "$work/rex.dmg"
+hdiutil attach -quiet -nobrowse -readonly -mountpoint "$work/mount" "$work/rex.dmg"
+
+if ! codesign --verify --strict \
+  -R="anchor apple generic and certificate leaf[subject.OU] = \"$REX_TEAM_ID\"" \
+  "$work/mount/Rex.app"; then
+  p-header red "Error: the downloaded Rex isn't signed by Superlogical."
+  exit 1
+fi
+
+ditto "$work/mount/Rex.app" "$REX_APP"
+
+p-header green "Installed Rex. It updates itself from here."
