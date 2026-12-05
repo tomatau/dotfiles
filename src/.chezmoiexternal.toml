@@ -4,6 +4,11 @@
     type = "git-repo"
     url = "git@github.com:tomatau/tomatao_dot_agents.git"
 
+# Pinned to the commit last read; bump it after reading the new version.
+[".shell/zsh_shift_select.sh"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/jirutka/zsh-shift-select/3f45aaf63dbcb9819f1cc19cb1143c86a2ca98a7/zsh-shift-select.plugin.zsh"
+
 ["Library/Application Support/TextMate/Managed/Bundles/Fish.tmbundle"]
     type = "git-repo"
     url = "git@github.com:sanssecours/Fish.tmbundle.git"
