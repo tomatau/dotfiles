@@ -33,17 +33,19 @@ choose_action() {
 }
 
 review_extensions() {
-  local editor="$1" desired="$2"
+  # Unchecked extensions are never reported, whether installed or not.
+  local editor="$1" desired="$2" unchecked="$3"
   local installed missing="" unlisted extension answer
   installed="$("$editor" --list-extensions)"
 
   # Extension IDs are whitespace-free; desired contains the configured IDs.
   for extension in $desired; do
-    if ! grep -Fqx -- "$extension" <<< "$installed"; then
+    if [[ " $unchecked " != *" $extension "* ]] &&
+      ! grep -Fqx -- "$extension" <<< "$installed"; then
       missing+="$extension"$'\n'
     fi
   done
-  unlisted="$(list_unlisted "$desired" "$installed")"
+  unlisted="$(list_unlisted "$desired $unchecked" "$installed")"
   if [[ -z "$missing$unlisted" ]]; then
     p-header green "$editor extensions match the config."
     return
@@ -77,7 +79,7 @@ review_extensions() {
 
   # Re-read because extension packs can add dependencies during installation.
   installed="$("$editor" --list-extensions)"
-  unlisted="$(list_unlisted "$desired" "$installed")"
+  unlisted="$(list_unlisted "$desired $unchecked" "$installed")"
   while IFS= read -r extension; do
     [[ -n "$extension" ]] || continue
     answer="$(choose_action "$editor: $extension" '[k]eep / [r]emove / [q]uit (default: keep)?' krq k)"
@@ -96,8 +98,10 @@ review_extensions() {
 {{ $config := .editors.vscode_compatible -}}
 {{ $profile := index $config.profiles .profile -}}
 {{ range $editor := list "code" "cursor" }}
+{{- $settings := index $config $editor }}
 review_extensions {{ $editor | quote }} \
-  {{ concat $config.shared.extensions $profile.extensions (index $config $editor).extensions | uniq | join " " | quote }}
+  {{ concat $config.shared.extensions $profile.extensions $settings.extensions | uniq | join " " | quote }} \
+  {{ get $settings "unchecked_extensions" | default list | join " " | quote }}
 {{ end }}
 
 review_zed_extensions() {

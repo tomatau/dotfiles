@@ -42,9 +42,6 @@ editors:
         - ms-playwright.playwright
         - ms-python.debugpy
         - ms-python.python
-        # Inert in Cursor, which reinstalls it with the Python extension pack
-        # and runs Anysphere's Pyright replacement instead.
-        - ms-python.vscode-pylance
         - ms-python.vscode-python-envs
         - ms-toolsai.jupyter
         - ms-toolsai.jupyter-keymap
@@ -291,6 +288,7 @@ editors:
     code:
       extensions:
         - anthropic.claude-code
+        - ms-python.vscode-pylance
         - openai.chatgpt
         # Not published to Open VSX, so Cursor cannot install these.
         - arsen.darcula-theme-for-elixir
@@ -323,6 +321,11 @@ editors:
         workbench.colorTheme: One Monokai
         workbench.iconTheme: material-icon-theme
     cursor:
+      # Left out of the extension review. Cursor runs Anysphere's Pyright in
+      # place of Pylance: it may or may not list Pylance, and installing it
+      # only reports "already installed".
+      unchecked_extensions:
+        - ms-python.vscode-pylance
       extensions:
         - anysphere.cursorpyright
         - anysphere.remote-containers
