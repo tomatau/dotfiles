@@ -2,8 +2,8 @@
 {{- $current := .chezmoi.stdin | trim | default "{}" | fromJson -}}
 {{- /* Own UI and chat preferences; preserve accounts, project overrides, and other local state. */ -}}
 {{- $preferences := `{
-  "notificationMode": "off",
-  "inAppNotificationsEnabled": false,
+  "notificationMode": "notifications",
+  "inAppNotificationsEnabled": true,
   "diffColorScheme": "red-green",
   "chatWidth": "full",
   "effortDisplay": "label",
@@ -20,7 +20,7 @@
   "glassOpacity": 80,
   "fontSizeInterface": 14,
   "fontSizePrompt": 14,
-  "fontSizeCode": 12,
+  "fontSizeCode": 10,
   "fontSizeTerminal": 12,
   "fontFamilyCode": "",
   "fontFamilyComposer": "",
@@ -29,8 +29,6 @@
   "fontSmoothing": true,
   "persistComposerContextStrip": true,
   "pullRequestLinksOpenInApp": true,
-  "planModeEnabled": false,
-  "contextWindowMeterEnabled": false,
   "composerRichTextEnabled": true,
   "sendShortcut": "enter",
   "followUpBehavior": "queue",
@@ -46,7 +44,6 @@
     "scripts": false,
     "branch": false
   },
-  "legacySidebarEnabled": false,
   "sidebarWorkingShelfEnabled": true,
   "sidebarProjectGroupingMode": "repository",
   "sidebarProjectSortOrder": "updated_at",
