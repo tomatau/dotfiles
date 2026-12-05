@@ -47,11 +47,14 @@
     "dark": "Catppuccin Frappé"
   },
   "agent": {
-    "inline_assistant_model": {
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "enable_thinking": false
-    },
+{{- $agent := get $current "agent" | default dict }}
+    // Each machine chooses its own models.
+{{- with get $agent "inline_assistant_model" }}
+    "inline_assistant_model": {{ . | toPrettyJson | indent 4 | trim }},
+{{- end }}
+{{- with get $agent "default_model" }}
+    "default_model": {{ . | toPrettyJson | indent 4 | trim }},
+{{- end }}
     "tool_permissions": {
       "tools": {
         "terminal": {
@@ -62,11 +65,6 @@
           ]
         }
       }
-    },
-    "default_model": {
-      "provider": "openrouter",
-      "model": "openrouter/free",
-      "enable_thinking": true
     },
     "dock": "right"
   },
@@ -79,6 +77,9 @@
   },
   "buffer_font_family": "Monofur Nerd Font Propo",
   "tab_size": 2,
+  // Each machine chooses its own model providers; ~/.agents adds the model
+  // router where this machine wires it.
+  "language_models": {{ get $current "language_models" | default dict | toPrettyJson | indent 2 | trim }},
   // ~/.agents manages this machine's MCP servers.
   "context_servers": {{ get $current "context_servers" | default dict | toPrettyJson | indent 2 | trim }}
 }
