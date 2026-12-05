@@ -399,6 +399,7 @@ editors:
       - html
       - just
       - latex
+      - lua
       - log
       - make
       - oxc
