@@ -1,0 +1,11 @@
+{
+  "data_version": 2,
+  "templates_folder": "_system/templates",
+  "trigger_on_file_creation_mode": "regex",
+  "file_templates": [
+    {
+      "regex": "^daily/",
+      "template": "_system/templates/daily.md"
+    }
+  ]
+}
