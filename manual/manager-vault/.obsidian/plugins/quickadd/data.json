@@ -1,6 +1,26 @@
 {
   "choices": [
     {
+      "id": "73cefa38-e96e-497c-a0cf-8718cb25feaf",
+      "name": "New credential",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "527d20de-b939-4955-b5fe-68c78ff128b1",
+        "name": "macro/new-credential",
+        "commands": [
+          {
+            "name": "newCredential",
+            "type": "UserScript",
+            "id": "560997e3-afbb-46c2-8c52-7355cbfb3435",
+            "path": "_system/scripts/quick-add/newCredential.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
       "id": "7381acbf-4a14-4d25-9441-9bcf09c2cf72",
       "name": "macro/AddProjectSection",
       "type": "Macro",
