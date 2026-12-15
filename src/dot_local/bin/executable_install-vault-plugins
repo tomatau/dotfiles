@@ -44,8 +44,31 @@ vault_ready() {
   [[ $(obsidian "$vault" plugins:restrict) == off ]]
 }
 
+# Templater 2.27 stores this permission per device, outside its synced data.json.
+configure_templater() {
+  local result
+  result=$(obsidian "$vault" eval 'code=(() => {
+    if (!app.plugins.plugins["templater-obsidian"]) return "Templater not loaded";
+    const key = "templater-local-settings";
+    const settings = app.loadLocalStorage(key) ?? {};
+    if (settings.trigger_on_file_creation !== true) {
+      app.saveLocalStorage(key, { ...settings, trigger_on_file_creation: true });
+    }
+    return app.loadLocalStorage(key)?.trigger_on_file_creation === true;
+  })()')
+  if [[ $result != "=> true" ]]; then
+    p-header red "Could not enable Templater on file creation in $PWD: $result" >&2
+    return 1
+  fi
+}
+
+manager_vault=false
+if [[ ${1:-} == --manager-vault ]]; then
+  manager_vault=true
+  shift
+fi
 if [[ $# != 1 ]]; then
-  echo "Usage: install-vault-plugins <vault-directory>" >&2
+  echo "Usage: install-vault-plugins [--manager-vault] <vault-directory>" >&2
   exit 1
 fi
 
@@ -78,5 +101,8 @@ plan_plugins
 if [[ -n "$missing$disabled" ]]; then
   p-header red "Incomplete plugin setup in $PWD. Missing: $missing. Disabled: $disabled." >&2
   exit 1
+fi
+if [[ $manager_vault == true ]]; then
+  configure_templater
 fi
 p-header green "Community plugins ready in $PWD."
