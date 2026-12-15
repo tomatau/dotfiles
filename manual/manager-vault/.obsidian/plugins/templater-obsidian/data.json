@@ -10,6 +10,14 @@
     {
       "regex": "^records/people/[^/]+\\.md$",
       "template": "_system/templates/person.md"
+    },
+    {
+      "regex": "^records/1 on 1s/[^/]+\\.md$",
+      "template": "_system/templates/one-on-one-folder.md"
+    },
+    {
+      "regex": "^records/1 on 1s/[^/]+/[^/]+\\.md$",
+      "template": "_system/templates/one-on-one.md"
     }
   ]
 }
