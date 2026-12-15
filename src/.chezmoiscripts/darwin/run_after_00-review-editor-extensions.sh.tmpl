@@ -4,15 +4,6 @@ source "{{ .chezmoi.sourceDir }}/dot_local/lib/shell/utils.sh"
 
 set-strict-mode
 
-list_unlisted() {
-  local desired="$1" extension
-  while IFS= read -r extension; do
-    if [[ -n "$extension" && " $desired " != *" $extension "* ]]; then
-      printf '%s\n' "$extension"
-    fi
-  done <<< "$2"
-}
-
 choose_action() {
   local prompt="$1" choices="$2" options="$3" fallback="$4" answer
   while true; do
@@ -34,18 +25,11 @@ choose_action() {
 
 review_extensions() {
   # Unchecked extensions are never reported, whether installed or not.
-  local editor="$1" desired="$2" unchecked="$3"
-  local installed missing="" unlisted extension answer
+  local editor="$1" desired="${2// /$'\n'}" unchecked="${3// /$'\n'}"
+  local installed missing unlisted extension answer
   installed="$("$editor" --list-extensions)"
-
-  # Extension IDs are whitespace-free; desired contains the configured IDs.
-  for extension in $desired; do
-    if [[ " $unchecked " != *" $extension "* ]] &&
-      ! grep -Fqx -- "$extension" <<< "$installed"; then
-      missing+="$extension"$'\n'
-    fi
-  done
-  unlisted="$(list_unlisted "$desired $unchecked" "$installed")"
+  missing="$(list-difference "$desired" "$installed"$'\n'"$unchecked")"
+  unlisted="$(list-difference "$installed" "$desired"$'\n'"$unchecked")"
   if [[ -z "$missing$unlisted" ]]; then
     p-header green "$editor extensions match the config."
     return
@@ -53,7 +37,7 @@ review_extensions() {
 
   p-header purple "$editor extension differences:"
   if [[ -n "$missing" ]]; then
-    printf '\n\033[1mConfigured but not installed:\033[0m\n%s' "$missing"
+    printf '\n\033[1mConfigured but not installed:\033[0m\n%s\n' "$missing"
   fi
   if [[ -n "$unlisted" ]]; then
     printf '\n\033[1mInstalled but not configured:\033[0m\n%s\n' "$unlisted"
@@ -79,7 +63,7 @@ review_extensions() {
 
   # Re-read because extension packs can add dependencies during installation.
   installed="$("$editor" --list-extensions)"
-  unlisted="$(list_unlisted "$desired $unchecked" "$installed")"
+  unlisted="$(list-difference "$installed" "$desired"$'\n'"$unchecked")"
   while IFS= read -r extension; do
     [[ -n "$extension" ]] || continue
     answer="$(choose_action "$editor: $extension" '[k]eep / [r]emove / [q]uit (default: keep)?' krq k)"
