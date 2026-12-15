@@ -1,0 +1,19 @@
+filters:
+  and:
+    - type == "project"
+properties:
+  note.description:
+    displayName: Description
+views:
+  - type: cards
+    name: Active
+    filters:
+      and:
+        - status == "Active"
+    order:
+      - file.name
+      - description
+    sort:
+      - property: file.name
+        direction: ASC
+    cardSize: 290

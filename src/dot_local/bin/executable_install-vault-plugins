@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 1 ]]; then
+  echo "Usage: install-vault-plugins <vault-directory>" >&2
+  exit 1
+fi
+
+cd -P -- "$1"
+vault="vault=${PWD##*/}"
+if [[ $(obsidian "$vault" vault info=path) != "$PWD" ]]; then
+  echo "Open $PWD as a vault in Obsidian and check the CLI is enabled." >&2
+  exit 1
+fi
+
+listed() {
+  obsidian "$vault" "$1" filter=community | grep -Fx -- "$2" >/dev/null
+}
+
+# Obsidian may rewrite the list as plugins are enabled.
+plugins=$(jq -er '.[]' .obsidian/community-plugins.json)
+# Keep the list off stdin: the Obsidian CLI reads it too.
+while IFS= read -r -u 3 id; do
+  # A copied vault can list a plugin as enabled before it is installed.
+  if ! listed plugins "$id"; then
+    obsidian "$vault" plugin:install "id=$id" enable
+    if ! listed plugins "$id"; then
+      echo "Could not install $id." >&2
+      exit 1
+    fi
+  elif listed plugins:enabled "$id"; then
+    continue
+  else
+    obsidian "$vault" plugin:enable "id=$id"
+  fi
+  if ! listed plugins:enabled "$id"; then
+    echo "Could not enable $id. Check Community plugins in Obsidian." >&2
+    exit 1
+  fi
+done 3<<< "$plugins"
+
+# Enabled plugins still cannot run while the vault is in restricted mode.
+if [[ $(obsidian "$vault" plugins:restrict) == on ]]; then
+  obsidian "$vault" plugins:restrict off
+fi
+if [[ $(obsidian "$vault" plugins:restrict) != off ]]; then
+  echo "Could not turn off restricted mode for $PWD." >&2
+  exit 1
+fi
