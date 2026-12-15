@@ -1,0 +1,24 @@
+{
+  "choices": [
+    {
+      "id": "5972eac9-85e3-42c2-8dfb-639e8ac795c1",
+      "name": "macro/PromoteOneOnOneLine",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "name": "macro/PromoteOneOnOneLine",
+        "id": "0c08164b-eaed-47ba-bafc-b878f533455f",
+        "commands": [
+          {
+            "name": "promoteOneOnOneLine",
+            "type": "UserScript",
+            "id": "6ace38c6-8fa9-4d09-9671-9b4d4dcb6c84",
+            "path": "_system/scripts/quick-add/promoteOneOnOneLine.js",
+            "settings": {}
+          }
+        ]
+      }
+    }
+  ]
+}
