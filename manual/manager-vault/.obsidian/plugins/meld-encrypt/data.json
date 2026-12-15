@@ -1,0 +1,7 @@
+{
+  "featureInplaceEncrypt": {
+    "expandToWholeLines": true,
+    "markerSearchLimit": 10000,
+    "showMarkerWhenReadingDefault": true
+  }
+}

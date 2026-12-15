@@ -25,6 +25,10 @@
       "template": "_system/templates/project-task.md"
     },
     {
+      "regex": "^records/credentials/[^/]+\\.md$",
+      "template": "_system/templates/credential.md"
+    },
+    {
       "regex": "^records/people/[^/]+\\.md$",
       "template": "_system/templates/person.md"
     },
