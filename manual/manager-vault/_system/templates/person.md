@@ -42,6 +42,7 @@ _Open topics, project ideas and things to follow up._
 
 if (!app.vault.getAbstractFileByPath(folder)) await app.vault.createFolder(folder)
 await tp.file.move(`/${folder}/${name}`)
+if (!app.vault.getAbstractFileByPath(`${folder}/bumps`)) await app.vault.createFolder(`${folder}/bumps`)
 for (const [type, body] of Object.entries(companions)) {
   const path = `${folder}/${type}.md`
   if (app.vault.getAbstractFileByPath(path)) continue
@@ -89,6 +90,9 @@ await dv.view("/_system/scripts/views/renderSubtopics");
 
 ## Impressiveness
 ![[projects/phases.base#My phases]]
+
+## Bumps
+![[projects/bumps.base#My bumps]]
 
 ## Upcoming meetings
 ```dataviewjs

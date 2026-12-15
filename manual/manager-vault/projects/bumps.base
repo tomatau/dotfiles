@@ -1,0 +1,46 @@
+filters:
+  and:
+    - file.inFolder("records/people")
+    - type == "bump"
+formulas:
+  penalty: if(note.size == "major", 0.1, if(note.size == "minor", 0.025, 0))
+properties:
+  note.person:
+    displayName: Person
+  note.period:
+    displayName: Period
+  note.size:
+    displayName: Size
+  formula.penalty:
+    displayName: Reduction
+views:
+  - type: table
+    name: Bumps
+    groupBy:
+      property: period
+      direction: DESC
+    order:
+      - person
+      - file.name
+      - size
+      - formula.penalty
+    sort:
+      - property: formula.penalty
+        direction: DESC
+      - property: person
+        direction: ASC
+  - type: table
+    name: My bumps
+    filters:
+      and:
+        - list(person).contains(this)
+    groupBy:
+      property: period
+      direction: DESC
+    order:
+      - file.name
+      - size
+      - formula.penalty
+    sort:
+      - property: formula.penalty
+        direction: DESC
