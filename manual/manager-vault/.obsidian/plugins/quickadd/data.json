@@ -1,6 +1,26 @@
 {
   "choices": [
     {
+      "id": "7381acbf-4a14-4d25-9441-9bcf09c2cf72",
+      "name": "macro/AddProjectSection",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "a5c03a3d-cfb8-47ac-8afd-3dda216e7b50",
+        "name": "macro/add-project-section",
+        "commands": [
+          {
+            "name": "projectSection",
+            "type": "UserScript",
+            "id": "43f95354-1637-4444-bb5d-9054c4af8a19",
+            "path": "_system/scripts/quick-add/projectSection.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
       "id": "5972eac9-85e3-42c2-8dfb-639e8ac795c1",
       "name": "macro/PromoteOneOnOneLine",
       "type": "Macro",
