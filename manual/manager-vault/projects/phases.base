@@ -1,0 +1,83 @@
+filters:
+  and:
+    - file.inFolder("projects")
+    - type == "phase"
+formulas:
+  arch: if(architecture_decisions, list(architecture_decisions).length, 0)
+  surface: if(surface_areas, list(surface_areas).length, 0)
+  risk: if(risks, list(risks).length, 0)
+  ops: if(operational_load, list(operational_load).length, 0)
+  xteams: if(cross_teams, list(cross_teams).length, 0)
+  factors: formula.arch + formula.surface + formula.risk + formula.ops + formula.xteams
+  multiplier: 1 + (0.1 * if(intensity_reasons, list(intensity_reasons).length, 0))
+  completeness: if(status == "Done", 1, if(status == "Doing", 0.5, 0))
+  complexity: (formula.factors * formula.multiplier * formula.completeness).round(2)
+  leads: list(lead).filter(if(value.isType("link"), value.asFile().properties.role != "Product Lead", true))
+  lead_count: if(lead, formula.leads.length, 0)
+  contributor_count: if(contributors, list(contributors).length, 0)
+  minor_contributor_count: if(minor_contributors, list(minor_contributors).length, 0)
+  reviewer_count: if(reviewers, list(reviewers).length, 0)
+  support_count: formula.minor_contributor_count + formula.reviewer_count
+  lead_weight: 4 + formula.complexity / 4
+  weight: max(formula.lead_count, 1) * formula.lead_weight + formula.contributor_count * 2 + formula.support_count
+  lead_share: if(formula.lead_count > 0, (formula.complexity * formula.lead_weight / formula.weight).round(2), 0)
+  contributor_share: (formula.complexity * 2 / formula.weight).round(2)
+  support_share: (formula.complexity / formula.weight).round(2)
+  is_lead: formula.leads.contains(this)
+  is_contributor: list(contributors).contains(this)
+  is_minor_contributor: list(minor_contributors).contains(this)
+  is_reviewer: list(reviewers).contains(this)
+  my_role: if(formula.is_lead, "Lead", if(formula.is_contributor, "Contributor", if(formula.is_minor_contributor, "Minor contributor", if(formula.is_reviewer, "Reviewer", ""))))
+  my_share: if(formula.is_lead, formula.lead_share, if(formula.is_contributor, formula.contributor_share, formula.support_share))
+properties:
+  formula.complexity:
+    displayName: Score
+  formula.lead_share:
+    displayName: Per lead
+  formula.contributor_share:
+    displayName: Per contributor
+  formula.support_share:
+    displayName: Per supporter
+  formula.my_role:
+    displayName: Role
+  formula.my_share:
+    displayName: Share
+views:
+  - type: table
+    name: Phases
+    order:
+      - file.name
+      - project
+      - period
+      - status
+      - formula.complexity
+      - lead
+      - formula.lead_share
+      - contributors
+      - formula.contributor_share
+      - minor_contributors
+      - reviewers
+      - formula.support_share
+    sort:
+      - property: formula.complexity
+        direction: DESC
+  - type: table
+    name: My phases
+    filters:
+      and:
+        - formula.my_role != ""
+    groupBy:
+      property: period
+      direction: DESC
+    order:
+      - file.name
+      - project
+      - formula.my_role
+      - formula.complexity
+      - formula.my_share
+    sort:
+      - property: formula.my_share
+        direction: DESC
+    summaries:
+      formula.my_share: Sum
+      formula.complexity: Sum
