@@ -87,6 +87,9 @@ _First 1:1 — ask: communication & feedback style, meeting cadence, sharing not
 await dv.view("/_system/scripts/views/renderSubtopics");
 ```
 
+## Impressiveness
+![[projects/phases.base#My phases]]
+
 ## Upcoming meetings
 ```dataviewjs
 dv.execute(await dv.io.load("/_system/queries/upcoming-meetings.sql"));

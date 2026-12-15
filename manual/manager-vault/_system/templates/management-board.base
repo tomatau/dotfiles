@@ -28,6 +28,8 @@ views:
         - type == "phase"
     order:
       - file.name
+      - lead
+      - contributors
       - solution
     groupBy:
       property: note.status
