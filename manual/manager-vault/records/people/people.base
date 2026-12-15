@@ -1,0 +1,19 @@
+views:
+  - type: table
+    name: People
+    filters:
+      and:
+        - file.inFolder("records/people")
+        - type == "person"
+    order:
+      - file.name
+      - file.path
+      - company
+      - role
+      - relation
+      - probation_ends
+      - email
+      - aliases
+    sort:
+      - property: file.path
+        direction: ASC

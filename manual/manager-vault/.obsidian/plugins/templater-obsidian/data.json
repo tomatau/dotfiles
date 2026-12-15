@@ -6,6 +6,10 @@
     {
       "regex": "^daily/",
       "template": "_system/templates/daily.md"
+    },
+    {
+      "regex": "^records/people/[^/]+\\.md$",
+      "template": "_system/templates/person.md"
     }
   ]
 }
