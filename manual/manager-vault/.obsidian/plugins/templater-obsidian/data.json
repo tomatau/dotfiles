@@ -1,11 +1,28 @@
 {
   "data_version": 2,
   "templates_folder": "_system/templates",
+  "user_scripts_folder": "_system/scripts/templater",
   "trigger_on_file_creation_mode": "regex",
   "file_templates": [
     {
       "regex": "^daily/",
       "template": "_system/templates/daily.md"
+    },
+    {
+      "regex": "^projects/[^/]+\\.md$",
+      "template": "_system/templates/management-project.md"
+    },
+    {
+      "regex": "^projects/[^/]+/context/[^/]+\\.md$",
+      "template": "_system/templates/project-context.md"
+    },
+    {
+      "regex": "^projects/[^/]+/phases/[^/]+\\.md$",
+      "template": "_system/templates/project-phase.md"
+    },
+    {
+      "regex": "^projects/[^/]+/tasks/[^/]+\\.md$",
+      "template": "_system/templates/project-task.md"
     },
     {
       "regex": "^records/people/[^/]+\\.md$",
