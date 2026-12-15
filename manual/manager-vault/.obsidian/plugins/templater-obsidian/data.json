@@ -29,6 +29,10 @@
       "template": "_system/templates/person.md"
     },
     {
+      "regex": "^records/people/[^/]+/bumps/[^/]+\\.md$",
+      "template": "_system/templates/bump.md"
+    },
+    {
       "regex": "^records/1 on 1s/[^/]+\\.md$",
       "template": "_system/templates/one-on-one-folder.md"
     },
