@@ -1,4 +1,6 @@
 {
   "inlineQueryPrefix": "=",
-  "enableInlineDataview": true
+  "enableInlineDataview": true,
+  "enableDataviewJs": true,
+  "enableInlineDataviewJs": true
 }

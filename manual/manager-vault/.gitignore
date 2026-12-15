@@ -9,5 +9,6 @@
 !.obsidian/plugins/dataview/data.json
 !.obsidian/plugins/homepage/data.json
 !.obsidian/plugins/obsidian-tasks-plugin/data.json
+!.obsidian/plugins/templater-obsidian/data.json
 tmp/*
 !tmp/.gitkeep
