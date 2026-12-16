@@ -3,7 +3,7 @@
 {{- /* Own UI and chat preferences; preserve accounts, project overrides, and other local state. */ -}}
 {{- $preferences := `{
   "notificationMode": "notifications",
-  "inAppNotificationsEnabled": true,
+  "inAppNotificationsEnabled": false,
   "diffColorScheme": "red-green",
   "chatWidth": "full",
   "effortDisplay": "label",
@@ -34,8 +34,8 @@
   "followUpBehavior": "queue",
   "proactivePanelsEnabled": false,
   "showSkillsInSlashMenu": true,
-  "boringSidebarEnabled": false,
-  "boringSidebarMultilineRows": false,
+  "boringSidebarEnabled": true,
+  "boringSidebarMultilineRows": true,
   "threadDetailsUsageEnabled": false,
   "threadDetailsItems": {
     "context": true,
