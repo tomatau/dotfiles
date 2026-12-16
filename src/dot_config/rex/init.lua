@@ -45,3 +45,7 @@ rex.action{
 }
 rex.bind("cmd+c", "copy_with_zsh")
 rex.bind("cmd+x", "cut_zsh_selection")
+
+-- Panes beside a caller that run commands, for agents and scripts. Last, so
+-- a broken module leaves the bindings above in place.
+require("slots")
