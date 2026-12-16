@@ -8,5 +8,30 @@
       "ctrl-shift-c": "project_panel::CollapseAllEntries",
       "ctrl-cmd-g": "editor::SelectAllMatches"
     }
+  },
+  {
+    "bindings": {
+      "ctrl-shift-enter": "workspace::ToggleEditorZoom"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-shift-left": ["workspace::MoveItemToPaneInDirection", { "direction": "left" }],
+      "ctrl-shift-right": ["workspace::MoveItemToPaneInDirection", { "direction": "right" }]
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-{": "workspace::ActivatePaneLeft",
+      "cmd-}": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Dock",
+    "bindings": {
+      "cmd-{": "workspace::ActivatePaneLeft",
+      "cmd-}": "workspace::ActivatePaneRight"
+    }
   }
 ]
