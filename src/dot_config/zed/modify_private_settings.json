@@ -69,6 +69,9 @@
   "agent": {
 {{- $agent := get $current "agent" | default dict }}
     // Each machine chooses its own models.
+{{- with get $agent "commit_message_model" }}
+    "commit_message_model": {{ . | toPrettyJson | indent 4 | trim }},
+{{- end }}
 {{- with get $agent "inline_assistant_model" }}
     "inline_assistant_model": {{ . | toPrettyJson | indent 4 | trim }},
 {{- end }}
