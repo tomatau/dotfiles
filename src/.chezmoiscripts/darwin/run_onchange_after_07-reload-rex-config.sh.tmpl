@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+source "{{ .chezmoi.sourceDir }}/dot_local/lib/shell/utils.sh"
+
+set-strict-mode
+
+# Rex reads its config only on start or reload, so reload it when the config
+# changes. Its CLI ships inside the app and may not be on the PATH.
+{{ range glob (joinPath .chezmoi.sourceDir "dot_config/rex/*") -}}
+# {{ base . }} hash: {{ include . | sha256sum }}
+{{ end -}}
+
+REX="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+
+if [[ ! -x "$REX" ]]; then
+  p-header amber "Rex not installed. Skipping its config reload."
+  exit 0
+fi
+
+# Without a running server there's nothing to reload: it reads the config
+# when it starts.
+if "$REX" --autostart=false config reload >/dev/null 2>&1; then
+  p-header green "Reloaded the Rex config."
+else
+  p-header amber "Rex server not running, or its config has errors. Run: rex config check"
+fi
