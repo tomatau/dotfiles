@@ -1,0 +1,20 @@
+version: 1
+content_type: one-on-one-folder
+collection: records/1 on 1s
+template:
+  path: _system/templates/one-on-one-folder.md
+  sha256: "1269baa6b8cee9596916b484be3e52130921837bdeb263c16c492fee20c09749"
+schema:
+  type: object
+  properties:
+    type:
+      const: note
+    date_created:
+      type: string
+      x-generate-const: local-date-time
+    person:
+      type: [string, "null"]
+    tags:
+      type: array
+      default: [note, reports]
+  additionalProperties: false

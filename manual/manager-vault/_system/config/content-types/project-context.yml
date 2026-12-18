@@ -1,0 +1,45 @@
+version: 1
+content_type: project-context
+collection: projects
+placement: "*/context"
+template:
+  path: _system/templates/project-context.md
+  sha256: "799605ef94661db0bfe1c3bbc99b8933057c2fa4ac1a1cf2adaf5678f6f601fa"
+resources:
+  context-statuses:
+    kind: vocabulary
+    path: _system/config/vocabularies/context-statuses.yml
+    values_key: statuses
+identity:
+  properties: []
+  filename: "{title}.md"
+schema:
+  type: object
+  properties:
+    type:
+      const: context
+    date_created:
+      type: string
+      format: date-time
+      x-generate-const: local-date-time
+    status:
+      type: string
+      x-vocabulary-strict: context-statuses
+      default: Active
+    # The phase this background serves; empty for the project as a whole.
+    phase:
+      type: [string, "null"]
+      pattern: "^\\[\\[[^\\]]+\\]\\]$"
+    # One line on what the note holds, shown on the project board.
+    summary:
+      type: [string, "null"]
+    tags:
+      type: array
+      items:
+        type: string
+      x-generate-default:
+        folder-tags:
+          root: projects
+          base: [context]
+  required: [type, date_created, status, tags]
+  additionalProperties: false

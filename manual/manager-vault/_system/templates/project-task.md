@@ -1,14 +1,5 @@
 <%*
-const project = tp.user.segmentsUnder(tp, 'projects')[0]
-%><% "---" %>
-type: task
-date_created: <% tp.date.now('YYYY-MM-DDTHH:mm') %>
-status: Todo
-phase:
-size:
-option:
-tags:
-  - task<%* if (project) { %>
-  - <% tp.user.slug(project) %><%* } %>
-<% "---" %>
+const projectTask = await tp.user.contentType(tp, app.vault, 'project-task')
+tR += await tp.user.frontmatterBlock(tp, app.vault, projectTask)
+%>
 # [[<% tp.file.title %>]]

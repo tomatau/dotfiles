@@ -1,19 +1,7 @@
-<% "---" %>
-type: credential
-date_created: <% tp.date.now("YYYY-MM-DDTHH:mm") %>
-service:
-credential_type:
-used_by:
-provider:
-expires:
-aliases:
-tags:
-  - records
-  - credential
-<% "---" %><%*
-if (tp.file.folder(true) !== "records/credentials") {
-  await tp.file.move(`/records/credentials/${tp.file.title}`)
-}
+<%*
+const credential = await tp.user.contentType(tp, app.vault, 'credential')
+tR += await tp.user.frontmatterBlock(tp, app.vault, credential)
+await tp.user.fileIntoCollection(tp, credential)
 %>
 # [[<% tp.file.title %>]]
 

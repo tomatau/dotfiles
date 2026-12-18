@@ -21,14 +21,10 @@ const base = person.parent.path
 await app.vault.createFolder(folder)
 await tp.file.move(`/${folder}/${alias}`)
 -%>
-<% "---" %>
-type: note
-date_created: <% tp.date.now("YYYY-MM-DDTHH:mm") %>
-person: <% JSON.stringify(`[[${person.basename}]]`) %>
-tags:
-  - note
-  - reports
-<% "---" %>
+<%*
+const contentType = await tp.user.contentType(tp, app.vault, 'one-on-one-folder')
+tR += await tp.user.frontmatterBlock(tp, app.vault, contentType, { person: `[[${person.basename}]]` })
+%>
 # [[<% alias %>]]
 
 [[<% person.basename %>|profile]] · [[<% base %>/goals|goals]] · [[<% base %>/feedback|feedback]] · [[<% base %>/achievements|achievements]] · [[<% base %>/threads|threads]]

@@ -1,0 +1,18 @@
+version: 1
+content_type: daily
+collection: daily
+template:
+  path: _system/templates/daily.md
+  sha256: "12f9c4c3d9ff33b416ac5c7629661ec927355a4a623590b52778836e2c0be7a5"
+schema:
+  type: object
+  properties:
+    type:
+      const: daily
+    date_created:
+      type: string
+      x-generate-const: local-date-time
+    tags:
+      type: array
+      default: [daily]
+  additionalProperties: false

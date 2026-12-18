@@ -1,0 +1,39 @@
+version: 1
+content_type: person
+collection: records/people
+template:
+  path: _system/templates/person.md
+  sha256: "a8b3bfeeaffed54a751baf8abb5b23f835bc009b1017874e2a0099d55c848ceb"
+schema:
+  type: object
+  properties:
+    type:
+      const: person
+    date_created:
+      type: string
+    company:
+      type: [string, "null"]
+    role:
+      type: [string, "null"]
+    relation:
+      type: [string, "null"]
+    probation_ends:
+      type: [string, "null"]
+    aliases:
+      type: [array, "null"]
+    email:
+      type: [string, "null"]
+    linkedin:
+      type: [string, "null"]
+    github:
+      type: [string, "null"]
+    discord:
+      type: [string, "null"]
+    slack:
+      type: [string, "null"]
+    tel:
+      type: [string, "null"]
+    tags:
+      type: array
+      default: [person]
+  additionalProperties: false

@@ -1,0 +1,20 @@
+version: 1
+content_type: one-on-one
+collection: records/1 on 1s
+template:
+  path: _system/templates/one-on-one.md
+  sha256: "f4f6863408ca33a5848757662c2d97a53326f7365281ce3bb8d79498d1fa7797"
+schema:
+  type: object
+  properties:
+    type:
+      const: one-on-one
+    date_created:
+      type: string
+      x-generate-const: local-date-time
+    person:
+      type: [string, "null"]
+    tags:
+      type: array
+      default: [one-on-one]
+  additionalProperties: false

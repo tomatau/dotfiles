@@ -1,0 +1,31 @@
+filters:
+  and:
+    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/phases")'
+    - type == "phase"
+views:
+  - type: kanban-view
+    name: Phases
+    order:
+      - file.name
+      - lead
+      - contributors
+      - solution
+    groupByProperty: note.status
+    columnOrders:
+      note.status:
+        - Todo
+        - Doing
+        - Done
+        - Rejected
+    columnColors:
+      note.status: {}
+  - type: table
+    name: Preview
+    order:
+      - file.name
+      - status
+      - solution
+    sort:
+      - property: file.name
+        direction: ASC
+    limit: 5

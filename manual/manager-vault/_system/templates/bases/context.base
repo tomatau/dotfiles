@@ -1,0 +1,27 @@
+filters:
+  and:
+    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/context")'
+    - type == "context"
+properties:
+  note.summary:
+    displayName: Summary
+views:
+  - type: table
+    name: Context
+    order:
+      - file.name
+      - summary
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Preview
+    order:
+      - file.name
+      - summary
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
+    limit: 5

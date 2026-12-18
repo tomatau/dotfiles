@@ -1,27 +1,10 @@
 <%*
 const project = tp.user.segmentsUnder(tp, 'projects')[0]
-%><% "---" %>
-type: phase
-date_created: <% tp.date.now('YYYY-MM-DDTHH:mm') %>
-project: <% project ? JSON.stringify(`[[${project}]]`) : "" %>
-period:
-status: Todo
-solution:
-shipped:
-lead: []
-contributors: []
-minor_contributors: []
-reviewers: []
-architecture_decisions: []
-surface_areas: []
-risks: []
-operational_load: []
-cross_teams: []
-intensity_reasons: []
-tags:
-  - phase<%* if (project) { %>
-  - <% tp.user.slug(project) %><%* } %>
-<% "---" %>
+const projectPhase = await tp.user.contentType(tp, app.vault, 'project-phase')
+tR += await tp.user.frontmatterBlock(tp, app.vault, projectPhase, {
+  project: project ? `[[${project}]]` : null,
+})
+%>
 # [[<% tp.file.title %>]]
 
 ## Evidence

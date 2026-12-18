@@ -1,0 +1,33 @@
+filters:
+  and:
+    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/tasks")'
+    - type == "task"
+views:
+  - type: kanban-view
+    name: Tasks
+    order:
+      - file.name
+    groupByProperty: note.status
+    columnOrders:
+      note.status:
+        - Todo
+        - Doing
+        - Review
+        - Blocked
+        - Done
+        - Cancelled
+    columnColors:
+      note.status: {}
+  - type: table
+    name: Preview
+    limit: 5
+    filters:
+      and:
+        - 'status != "Done"'
+        - 'status != "Cancelled"'
+    order:
+      - file.name
+      - status
+    sort:
+      - property: file.name
+        direction: ASC
