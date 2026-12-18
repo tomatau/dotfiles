@@ -1,0 +1,14 @@
+# Size a task against the same descriptions across projects. Add values here;
+# definitions read them from this file.
+
+sizes:
+  extra small:
+    description: The smallest size of task.
+  small:
+    description: A bounded change using an established pattern.
+  medium:
+    description: A new consumer of an established contract.
+  large:
+    description: A new public contract covering several behaviours.
+  extra large:
+    description: The largest size of task.

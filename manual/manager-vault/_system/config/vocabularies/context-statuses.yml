@@ -1,0 +1,8 @@
+# The state of a project context note.
+# `open` marks the states in which the note is still live.
+# Add values here; definitions read them from this file.
+
+statuses:
+  Active:
+    description: Current background for the project.
+    open: true

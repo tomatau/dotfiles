@@ -1,0 +1,13 @@
+views:
+  - type: table
+    name: 1 on 1s
+    filters:
+      and:
+        - file.inFolder("records/1 on 1s")
+        - type == "one-on-one"
+    order:
+      - file.name
+      - person
+    sort:
+      - property: file.name
+        direction: DESC

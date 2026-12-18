@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shell/utils.sh" || exit 1
+set-strict-mode
+
+CONFIG=.obsidian/community-plugins.json
+RELOAD_TIMEOUT=15
+
+configured_plugins() {
+  read-json-string-array "$CONFIG" | jq -r --arg file "$CONFIG" '
+    to_entries[] |
+    if (.value | test("[[:space:][:cntrl:]]"))
+    then error("\($file)[\(.key)]: invalid plugin ID \(.value)")
+    else .value end
+  '
+}
+
+plugin_ids() {
+  obsidian "$vault" "$1" filter=community format=json | jq -rs '
+    if length == 1 and (.[0] | type == "array" and all(.[]; (.id | type) == "string"))
+    then .[0][].id else error("Invalid Obsidian plugin inventory") end
+  '
+}
+
+plan_plugins() {
+  local installed enabled
+  installed=$(plugin_ids plugins)
+  enabled=$(plugin_ids plugins:enabled)
+
+  # A copied vault can list plugins as enabled before they are installed.
+  missing=$(list-difference "$desired" "$installed")
+  disabled=$(list-difference "$desired" "$enabled"$'\n'"$missing")
+}
+
+apply_plugins() {
+  local ids="$1" action="$2" id
+  shift 2
+  while IFS= read -r id; do
+    [[ -n "$id" ]] || continue
+    obsidian "$vault" "$action" "id=$id" "$@" </dev/null
+  done <<< "$ids"
+}
+
+vault_ready() {
+  [[ $(obsidian "$vault" plugins:restrict) == off ]]
+}
+
+# Templater 2.27 stores this permission per device, outside its synced data.json.
+configure_templater() {
+  local result
+  result=$(obsidian "$vault" eval 'code=(() => {
+    if (!app.plugins.plugins["templater-obsidian"]) return "Templater not loaded";
+    const key = "templater-local-settings";
+    const settings = app.loadLocalStorage(key) ?? {};
+    if (settings.trigger_on_file_creation !== true) {
+      app.saveLocalStorage(key, { ...settings, trigger_on_file_creation: true });
+    }
+    return app.loadLocalStorage(key)?.trigger_on_file_creation === true;
+  })()')
+  if [[ $result != "=> true" ]]; then
+    p-header red "Could not enable Templater on file creation in $PWD: $result" >&2
+    return 1
+  fi
+}
+
+manager_vault=false
+if [[ ${1:-} == --manager-vault ]]; then
+  manager_vault=true
+  shift
+fi
+if [[ $# != 1 ]]; then
+  echo "Usage: install-vault-plugins [--manager-vault] <vault-directory>" >&2
+  exit 1
+fi
+
+cd -P -- "$1"
+vault="vault=${PWD##*/}"
+if [[ $(obsidian "$vault" vault info=path) != "$PWD" ]]; then
+  echo "Open $PWD as a vault in Obsidian and check the CLI is enabled." >&2
+  exit 1
+fi
+
+desired=$(configured_plugins)
+plan_plugins
+restricted=$(obsidian "$vault" plugins:restrict)
+if [[ $restricted != on && $restricted != off ]]; then
+  p-header red "Expected restricted mode on or off for $PWD, got '$restricted'." >&2
+  exit 1
+fi
+
+apply_plugins "$missing" plugin:install enable
+apply_plugins "$disabled" plugin:enable
+if [[ $restricted == on ]]; then
+  obsidian "$vault" plugins:restrict off
+  if ! wait-until "$RELOAD_TIMEOUT" vault_ready; then
+    p-header red "Timed out waiting for restricted mode to turn off in $PWD." >&2
+    exit 1
+  fi
+fi
+
+plan_plugins
+if [[ -n "$missing$disabled" ]]; then
+  p-header red "Incomplete plugin setup in $PWD. Missing: $missing. Disabled: $disabled." >&2
+  exit 1
+fi
+if [[ $manager_vault == true ]]; then
+  configure_templater
+fi
+p-header green "Community plugins ready in $PWD."

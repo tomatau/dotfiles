@@ -1,0 +1,23 @@
+# The state of a project task.
+# `open` marks the states in which the work is still live.
+# Add values here; definitions read them from this file.
+
+statuses:
+  Todo:
+    description: Not yet started.
+    open: true
+  Doing:
+    description: Under way.
+    open: true
+  Review:
+    description: Completed and awaiting review.
+    open: true
+  Blocked:
+    description: Waiting on something outside the task.
+    open: true
+  Done:
+    description: Finished.
+    open: false
+  Cancelled:
+    description: Dropped without being finished.
+    open: false

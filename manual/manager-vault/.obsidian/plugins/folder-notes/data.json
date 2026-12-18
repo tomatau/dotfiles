@@ -1,0 +1,16 @@
+{
+  "folderNoteName": "{{folder_name}}",
+  "folderNoteType": ".md",
+  "storageLocation": "insideFolder",
+  "supportedFileTypes": ["md", "canvas", ".base"],
+  "hideFolderNote": true,
+  "underlineFolder": true,
+  "openByClick": true,
+  "enableCollapsing": false,
+  "stopWhitespaceCollapsing": true,
+  "openFolderNoteOnClickInPath": true,
+  "autoCreate": false,
+  "syncFolderName": true,
+  "syncMove": true,
+  "syncDelete": false
+}

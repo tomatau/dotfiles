@@ -11,6 +11,39 @@ set-strict-mode() {
   # set -x
 }
 
+# wait-until <seconds> <command> [args...]: retry once a second until success.
+wait-until() {
+  local deadline=$((SECONDS + $1))
+  shift
+  until "$@"; do
+    (( SECONDS < deadline )) || return 1
+    sleep 1
+  done
+}
+
+# Print non-empty lines in the first list absent from the second, in input order.
+list-difference() {
+  local line excluded=$'\n'"$2"$'\n'
+  while IFS= read -r line; do
+    if [[ -n "$line" && "$excluded" != *$'\n'"$line"$'\n'* ]]; then
+      printf '%s\n' "$line"
+    fi
+  done <<< "$1"
+}
+
+# Return compact JSON so strings containing whitespace round-trip unchanged.
+read-json-string-array() {
+  jq -sce --arg file "$1" '
+    if length != 1 or (.[0] | type) != "array" then
+      error("\($file): expected one array of strings")
+    else .[0] end
+    | to_entries | map(
+        if (.value | type == "string" and length > 0) then .value
+        else error("\($file)[\(.key)]: expected a non-empty string") end
+      )
+  ' "$1"
+}
+
 # Install a proto tool at its globally pinned version, or latest if unpinned.
 # A bare `proto install <tool>` always installs latest, which leaves the shim
 # resolving to a pinned version that was never installed.

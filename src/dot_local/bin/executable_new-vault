@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+source "$(dirname "${BASH_SOURCE[0]}")/../lib/shell/utils.sh" || exit 1
+set-strict-mode
+
+if [[ $# != 1 || -z ${1:-} || $1 == -* ]]; then
+  echo "Usage: new-vault <new-vault-directory>" >&2
+  exit 1
+fi
+
+source_dir=$(chezmoi source-path)
+repo=$(git -C "$source_dir" rev-parse --show-toplevel)
+template=$(git -C "$repo" rev-parse --verify HEAD:manual/manager-vault)
+
+# Never merge the template into an existing vault.
+mkdir -m 700 -- "$1"
+git -C "$repo" archive "$template" | tar -x -C "$1"
+cd -P -- "$1"
+
+created=$(date +%Y-%m-%d)
+sed "s/^date_created:$/date_created: $created/" Homepage.md > Homepage.md.tmp
+if ! grep -Fxq "date_created: $created" Homepage.md.tmp; then
+  echo "Could not set the tenure start date in $PWD/Homepage.md" >&2
+  exit 1
+fi
+mv Homepage.md.tmp Homepage.md
+
+p-header green "Created manager vault at $PWD"
+echo "Open this folder as a vault in Obsidian, then run:"
+printf 'install-vault-plugins --manager-vault %q\n' "$PWD"

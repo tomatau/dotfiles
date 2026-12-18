@@ -1,0 +1,39 @@
+filters:
+  and:
+    - type == "project"
+formulas:
+  visible_tags: list(tags).filter(value != "project" && value != "#project")
+  status_check: if(status == "Idea" || status == "Active" || status == "Paused" || status == "Done" || status == "Dropped", "", "⚠")
+properties:
+  formula.visible_tags:
+    displayName: Tags
+  formula.status_check:
+    displayName: "!"
+  note.description:
+    displayName: Description
+views:
+  - type: kanban-view
+    name: All projects
+    groupByProperty: note.status
+    order:
+      - formula.status_check
+      - file.name
+      - status
+      - description
+      - formula.visible_tags
+    columnOrders:
+      note.status: [Idea, Active, Done, Paused, Dropped]
+    columnColors:
+      note.status: {}
+  - type: cards
+    name: Active
+    filters:
+      and:
+        - status == "Active"
+    order:
+      - file.name
+      - description
+    sort:
+      - property: file.name
+        direction: ASC
+    cardSize: 290

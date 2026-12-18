@@ -1,0 +1,56 @@
+{
+  "data_version": 2,
+  "templates_folder": "_system/templates",
+  "user_scripts_folder": "_system/scripts/templater",
+  "trigger_on_file_creation_mode": "regex",
+  "file_templates": [
+    {
+      "regex": "^daily/",
+      "template": "_system/templates/daily.md"
+    },
+    {
+      "regex": "^projects/[^/]+\\.md$",
+      "template": "_system/templates/management-project.md"
+    },
+    {
+      "regex": "^projects/[^/]+/context/[^/]+\\.md$",
+      "template": "_system/templates/project-context.md"
+    },
+    {
+      "regex": "^projects/[^/]+/phases/[^/]+\\.md$",
+      "template": "_system/templates/project-phase.md"
+    },
+    {
+      "regex": "^projects/[^/]+/tasks/[^/]+\\.md$",
+      "template": "_system/templates/project-task.md"
+    },
+    {
+      "regex": "^projects/[^/]+/options/[^/]+\\.md$",
+      "template": "_system/templates/project-option.md"
+    },
+    {
+      "regex": "^projects/[^/]+/ideas/[^/]+\\.md$",
+      "template": "_system/templates/project-idea.md"
+    },
+    {
+      "regex": "^records/credentials/[^/]+\\.md$",
+      "template": "_system/templates/credential.md"
+    },
+    {
+      "regex": "^records/people/[^/]+\\.md$",
+      "template": "_system/templates/person.md"
+    },
+    {
+      "regex": "^records/people/[^/]+/bumps/[^/]+\\.md$",
+      "template": "_system/templates/bump.md"
+    },
+    {
+      "regex": "^records/1 on 1s/[^/]+\\.md$",
+      "template": "_system/templates/one-on-one-folder.md"
+    },
+    {
+      "regex": "^records/1 on 1s/[^/]+/[^/]+\\.md$",
+      "template": "_system/templates/one-on-one.md"
+    }
+  ]
+}
