@@ -1,9 +1,7 @@
-<% "---" %>
-type: daily
-date_created: <% tp.date.now('YYYY-MM-DDTHH:mm') %>
-tags:
-- daily
-<% "---" %><% await tp.file.move('/daily/' + tp.file.title) %>
+<%*
+const contentType = await tp.user.contentType(tp, app.vault, 'daily')
+tR += await tp.user.frontmatterBlock(tp, app.vault, contentType)
+%><% await tp.file.move('/daily/' + tp.file.title) %>
 # [[ <% tp.file.title %> ]]
 << [[daily/<% tp.date.now("YYYY-MM-DD", -1, tp.file.title, "YYYY-MM-DD") %>]] [[Homepage|🍅]] [[daily/<% tp.date.now("YYYY-MM-DD", 1, tp.file.title, "YYYY-MM-DD") %>]] >>
 ## `=dateformat(date(this.file.name), "cccc, MMMM d")`

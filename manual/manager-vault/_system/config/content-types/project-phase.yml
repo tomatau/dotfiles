@@ -1,0 +1,68 @@
+version: 1
+content_type: project-phase
+collection: projects
+placement: "*/phases"
+template:
+  path: _system/templates/project-phase.md
+  sha256: "8e34ee3cd0bd581076eba12466db2b162e244978cefa21039cd64625bb3762c3"
+identity:
+  properties: []
+  filename: "{title}.md"
+schema:
+  type: object
+  properties:
+    type:
+      const: phase
+    date_created:
+      type: string
+      format: date-time
+      x-generate-const: local-date-time
+    project:
+      type: [string, "null"]
+    period:
+      type: [string, "null"]
+    status:
+      type: string
+      default: Todo
+    solution:
+      type: [string, "null"]
+    shipped:
+      type: [string, "null"]
+    lead:
+      type: array
+      default: []
+    contributors:
+      type: array
+      default: []
+    minor_contributors:
+      type: array
+      default: []
+    reviewers:
+      type: array
+      default: []
+    architecture_decisions:
+      type: array
+      default: []
+    surface_areas:
+      type: array
+      default: []
+    risks:
+      type: array
+      default: []
+    operational_load:
+      type: array
+      default: []
+    cross_teams:
+      type: array
+      default: []
+    intensity_reasons:
+      type: array
+      default: []
+    tags:
+      type: array
+      x-generate-default:
+        folder-tags:
+          root: projects
+          base: [phase]
+  required: [type, date_created, status, tags]
+  additionalProperties: false

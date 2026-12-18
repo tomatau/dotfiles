@@ -1,0 +1,35 @@
+version: 1
+content_type: management-project
+collection: projects
+layout:
+  subcollections:
+    context:
+      files:
+        context.base:
+          template: _system/templates/bases/context.base
+    phases:
+      files:
+        phases.base:
+          template: _system/templates/bases/phases.base
+template:
+  path: _system/templates/management-project.md
+  sha256: "c6d007d52d8c7ee98a8857af3af36edc3b359a90c029d5e5a48065d0bf9e8230"
+schema:
+  type: object
+  properties:
+    type:
+      const: project
+    date_created:
+      type: string
+      x-generate-const: local-date-time
+    project_type:
+      const: management
+    status:
+      type: string
+      default: Active
+    description:
+      type: [string, "null"]
+    tags:
+      type: array
+      default: [project]
+  additionalProperties: false

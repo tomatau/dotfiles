@@ -1,0 +1,49 @@
+version: 1
+content_type: project-task
+collection: projects
+placement: "*/tasks"
+template:
+  path: _system/templates/project-task.md
+  sha256: "0ea78aeff0b7bb24101e7a2c02c48701fd1363424599f07749415cd2e4265299"
+resources:
+  task-statuses:
+    kind: vocabulary
+    path: _system/config/vocabularies/task-statuses.yml
+    values_key: statuses
+  task-sizes:
+    kind: vocabulary
+    path: _system/config/vocabularies/task-sizes.yml
+    values_key: sizes
+identity:
+  properties: []
+  filename: "{title}.md"
+schema:
+  type: object
+  properties:
+    type:
+      const: task
+    date_created:
+      type: string
+      format: date-time
+      x-generate-const: local-date-time
+    status:
+      type: string
+      x-vocabulary-strict: task-statuses
+      default: Todo
+    phase:
+      type: [string, "null"]
+    size:
+      type: [string, "null"]
+      x-vocabulary-strict: task-sizes
+    option:
+      type: [string, "null"]
+    tags:
+      type: array
+      items:
+        type: string
+      x-generate-default:
+        folder-tags:
+          root: projects
+          base: [task]
+  required: [type, date_created, status, tags]
+  additionalProperties: false

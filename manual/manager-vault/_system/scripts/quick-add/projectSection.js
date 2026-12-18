@@ -1,39 +1,87 @@
-module.exports = async ({ app, quickAddApi, obsidian }) => {
-  const { vault, metadataCache } = app
-  const projects = vault.getMarkdownFiles()
-    .filter(file => file.parent?.path === `projects/${file.basename}` &&
-      metadataCache.getFileCache(file)?.frontmatter?.project_type === "management")
-    .sort((a, b) => a.basename.localeCompare(b.basename))
+const PROJECTS = 'projects'
+const SECTION_TEMPLATES = '_system/templates/bases'
+const PROJECT_TYPES = ['management']
 
-  if (!projects.length) return new obsidian.Notice("Create a management project first.")
-  const project = await quickAddApi.suggester(projects.map(file => file.basename), projects)
+const addProjectSection = async ({ app, quickAddApi, obsidian }) => {
+  const { vault } = app
+  const project = await chooseProject(app, quickAddApi)
   if (!project) return
 
-  const folder = project.parent.path
-  const board = vault.getAbstractFileByPath(`${folder}/board.base`)
-  if (!board) return new obsidian.Notice(`No board found in ${folder}.`)
-
-  const template = obsidian.parseYaml(
-    await vault.adapter.read("_system/templates/management-board.base")
+  const overview = await vault.read(project.note)
+  const { files } = await vault.adapter.list(SECTION_TEMPLATES)
+  const sections = files
+    .filter(path => path.endsWith('.base'))
+    .map(path => path.split('/').at(-1).slice(0, -'.base'.length))
+    .sort()
+  const missing = sections.filter(
+    section =>
+      !overview.includes(sectionLink(section)) ||
+      !vault.getAbstractFileByPath(
+        `${project.path}/${section}/${section}.base`,
+      ),
   )
-  const current = obsidian.parseYaml(await vault.read(board))
-  const sectionPath = view => `${folder}/${view.name.toLowerCase()}`
-  const missing = template.views.filter(view =>
-    !vault.getAbstractFileByPath(sectionPath(view)) ||
-    !current.views.some(existing => existing.name === view.name)
-  )
-  if (!missing.length) return new obsidian.Notice(`${project.basename} already has every section.`)
+  if (!missing.length)
+    return new obsidian.Notice(`${project.name} already has every section.`)
 
-  const section = await quickAddApi.suggester(missing.map(view => view.name), missing)
+  const section = await quickAddApi.suggester(missing, missing)
   if (!section) return
 
-  const path = sectionPath(section)
-  if (!vault.getAbstractFileByPath(path)) await vault.createFolder(path)
-  await vault.process(board, text => {
-    const base = obsidian.parseYaml(text)
-    if (base.views.some(view => view.name === section.name)) return text
-    base.views.push(section)
-    return obsidian.stringifyYaml(base)
-  })
-  new obsidian.Notice(`Added ${section.name} to ${project.basename}.`)
+  const folder = `${project.path}/${section}`
+  if (!vault.getAbstractFileByPath(folder)) await vault.createFolder(folder)
+  const base = await ensureSectionBase(vault, folder, section)
+  const hasPreview = obsidian
+    .parseYaml(await vault.read(base))
+    .views?.some(view => view.name === 'Preview')
+  const preview = hasPreview
+    ? `\n\n![[./${section}/${section}.base#Preview]]`
+    : ''
+  await vault.process(project.note, text =>
+    text.includes(sectionLink(section))
+      ? text
+      : `${text.trimEnd()}\n\n## ${sectionLink(section)}${preview}\n`,
+  )
+  new obsidian.Notice(`Added ${section} to ${project.name}.`)
 }
+
+const ensureSectionBase = async (vault, folder, section) => {
+  const path = `${folder}/${section}.base`
+  const existing = vault.getAbstractFileByPath(path)
+  if (existing) return existing
+
+  const template = await vault.adapter.read(
+    `${SECTION_TEMPLATES}/${section}.base`,
+  )
+  return vault.create(path, template)
+}
+
+const sectionLink = section => {
+  const label = section[0].toUpperCase() + section.slice(1)
+  return `[[./${section}/${section}.base|${label}]]`
+}
+
+const chooseProject = async (app, quickAddApi) => {
+  const root = app.vault.getAbstractFileByPath(PROJECTS)
+  const projects = root.children
+    .filter(folder => folder.children)
+    .map(folder => {
+      const note = app.vault.getAbstractFileByPath(
+        `${folder.path}/${folder.name}.md`,
+      )
+      const frontmatter =
+        note && app.metadataCache.getFileCache(note)?.frontmatter
+      return {
+        name: folder.name,
+        path: folder.path,
+        type: frontmatter?.project_type,
+        note,
+      }
+    })
+    .filter(project => PROJECT_TYPES.includes(project.type))
+    .sort((a, b) => a.name.localeCompare(b.name))
+  return quickAddApi.suggester(
+    projects.map(project => `${project.name} (${project.type})`),
+    projects,
+  )
+}
+
+module.exports = addProjectSection

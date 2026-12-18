@@ -16,13 +16,10 @@ const previous = folderNote.parent.children
   .filter(name => /^\d{4}-\d{2}-\d{2}\.md$/.test(name) && name < `${today}.md`)
   .sort().pop()
 -%>
-<% "---" %>
-type: one-on-one
-date_created: <% tp.date.now("YYYY-MM-DDTHH:mm") %>
-person: <% JSON.stringify(person) %>
-tags:
-  - one-on-one
-<% "---" %>
+<%*
+const contentType = await tp.user.contentType(tp, app.vault, 'one-on-one')
+tR += await tp.user.frontmatterBlock(tp, app.vault, contentType, { person })
+%>
 # [[<% today %>]]
 <% previous ? `[[${folder}/${previous.slice(0, -3)}]]` : "-" %> << last one on one
 

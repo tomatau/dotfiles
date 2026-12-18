@@ -11,15 +11,10 @@ const folder = `records/people/${person}/bumps`
 if (!app.vault.getAbstractFileByPath(folder)) await app.vault.createFolder(folder)
 if (tp.file.folder(true) !== folder) await tp.file.move(`/${folder}/${tp.file.title}`)
 -%>
-<% "---" %>
-type: bump
-date_created: <% tp.date.now("YYYY-MM-DDTHH:mm") %>
-person: <% JSON.stringify(`[[${profile}]]`) %>
-period: <% JSON.stringify(period.trim()) %>
-size: <% size %>
-tags:
-  - bump
-<% "---" %>
+<%*
+const contentType = await tp.user.contentType(tp, app.vault, 'bump')
+tR += await tp.user.frontmatterBlock(tp, app.vault, contentType, { person: `[[${profile}]]`, period: period.trim(), size })
+%>
 # [[<% tp.file.title %>]]
 
 ## Evidence

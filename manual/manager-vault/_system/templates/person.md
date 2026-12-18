@@ -58,23 +58,13 @@ ${body}
 `)
 }
 -%>
-<% "---" %>
-type: person
-date_created: <% created %>
-company:
-role:
-relation: <% relation ?? "" %>
-probation_ends:
-aliases:
-email:
-linkedin:
-github:
-discord:
-slack:
-tel:
-tags:
-  - person
-<% "---" %>
+<%*
+const personType = await tp.user.contentType(tp, app.vault, 'person')
+tR += await tp.user.frontmatterBlock(tp, app.vault, personType, {
+  date_created: created,
+  relation: relation ?? null,
+})
+%>
 # <% link %>
 
 ## Background & context
