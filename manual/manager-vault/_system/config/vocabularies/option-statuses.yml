@@ -1,0 +1,14 @@
+# The state of an option for a project phase.
+# `open` marks the states in which the work is still live.
+# Add values here; definitions read them from this file.
+
+statuses:
+  Considering:
+    description: Being weighed against the other options.
+    open: true
+  Chosen:
+    description: Selected as the solution; work or purchase may still be in progress.
+    open: true
+  Rejected:
+    description: Ruled out.
+    open: false

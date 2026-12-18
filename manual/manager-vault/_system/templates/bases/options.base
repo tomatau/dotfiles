@@ -1,0 +1,34 @@
+filters:
+  and:
+    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/options")'
+    - type == "option"
+properties:
+  note.price:
+    displayName: Price
+views:
+  - type: kanban-view
+    name: Options
+    order:
+      - price
+      - file.name
+    groupByProperty: note.status
+    swimlaneByProperty: note.phase
+    columnOrders:
+      note.status:
+        - Considering
+        - Chosen
+        - Rejected
+    columnColors:
+      note.status: {}
+    wrapPropertyValues: true
+    imageFit: cover
+  - type: table
+    name: Preview
+    order:
+      - file.name
+      - status
+      - phase
+    sort:
+      - property: file.name
+        direction: ASC
+    limit: 5

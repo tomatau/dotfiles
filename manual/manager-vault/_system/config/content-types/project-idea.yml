@@ -1,0 +1,42 @@
+version: 1
+content_type: project-idea
+collection: projects
+placement: "*/ideas"
+template:
+  path: _system/templates/project-idea.md
+  sha256: "9f4f5cf0c5d1e402c08f1be2f6e54c22620da9478d6843dc6934aa9d38bd92b7"
+resources:
+  idea-statuses:
+    kind: vocabulary
+    path: _system/config/vocabularies/idea-statuses.yml
+    values_key: statuses
+identity:
+  properties: []
+  filename: "{title}.md"
+schema:
+  type: object
+  properties:
+    type:
+      const: idea
+    date_created:
+      type: string
+      format: date-time
+      x-generate-const: local-date-time
+    status:
+      type: string
+      x-vocabulary-strict: idea-statuses
+      default: Idea
+    # The phase this idea serves; empty for the project as a whole.
+    phase:
+      type: [string, "null"]
+      pattern: "^\\[\\[[^\\]]+\\]\\]$"
+    tags:
+      type: array
+      items:
+        type: string
+      x-generate-default:
+        folder-tags:
+          root: projects
+          base: [idea]
+  required: [type, date_created, status, tags]
+  additionalProperties: false
