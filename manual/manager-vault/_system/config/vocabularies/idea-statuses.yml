@@ -1,0 +1,17 @@
+# The state of a project idea. Project boards group ideas by these, in this
+# order. `open` marks the states in which the idea is still live. Add values
+# here; definitions read them from this file.
+
+statuses:
+  Idea:
+    description: Proposed, not yet taken up or ruled out.
+    open: true
+  Developing:
+    description: Being worked out or tried.
+    open: true
+  Used:
+    description: Taken up, in this form or a changed one, in the project's work.
+    open: false
+  Discarded:
+    description: Ruled out, with the reason in the note.
+    open: false

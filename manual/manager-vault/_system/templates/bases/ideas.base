@@ -1,0 +1,28 @@
+filters:
+  and:
+    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/ideas")'
+    - type == "idea"
+views:
+  - type: kanban-view
+    name: Ideas
+    order:
+      - file.name
+    groupByProperty: note.status
+    columnOrders:
+      note.status:
+        - Idea
+        - Developing
+        - Used
+        - Discarded
+    columnColors:
+      note.status: {}
+    wrapPropertyValues: true
+  - type: table
+    name: Preview
+    limit: 5
+    order:
+      - file.name
+      - status
+    sort:
+      - property: file.name
+        direction: ASC

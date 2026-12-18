@@ -1,0 +1,46 @@
+version: 1
+content_type: project-option
+collection: projects
+placement: "*/options"
+template:
+  path: _system/templates/project-option.md
+  sha256: "bf16c6e305fddd0d7b3e0e6740b5331b0f4987d018370495cb23ac7e1315b4d1"
+resources:
+  option-statuses:
+    kind: vocabulary
+    path: _system/config/vocabularies/option-statuses.yml
+    values_key: statuses
+identity:
+  properties: []
+  filename: "{title}.md"
+schema:
+  type: object
+  properties:
+    type:
+      const: option
+    date_created:
+      type: string
+      format: date-time
+      x-generate-const: local-date-time
+    status:
+      type: string
+      x-vocabulary-strict: option-statuses
+      default: Considering
+    # The phase this option would serve.
+    phase:
+      type: string
+      # A wikilink to the phase, as the vault writes it: "[[Name]]".
+      pattern: "^\\[\\[[^\\]]+\\]\\]$"
+    # As the supplier states it, with the currency and any VAT or range.
+    price:
+      type: [string, "null"]
+    tags:
+      type: array
+      items:
+        type: string
+      x-generate-default:
+        folder-tags:
+          root: projects
+          base: [option]
+  required: [type, date_created, status, phase, tags]
+  additionalProperties: false
