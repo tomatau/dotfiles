@@ -1,7 +1,6 @@
 # The state of a project context note.
-# `open` marks the states in which the note is still live. Hermes lists every
-# context note, so mail can still add to it. Add values here; definitions read
-# them from this file.
+# `open` marks the states in which the note is still live.
+# Add values here; definitions read them from this file.
 
 statuses:
   Active:
