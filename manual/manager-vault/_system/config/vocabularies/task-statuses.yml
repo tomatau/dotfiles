@@ -1,8 +1,6 @@
 # The state of a project task.
-# `open` marks the states in which the work is still live. A closed note stays
-# in Hermes's lists, so mail can still update it and file new notes (options,
-# context, tasks, events) under it. Add values here; definitions read
-# them from this file.
+# `open` marks the states in which the work is still live.
+# Add values here; definitions read them from this file.
 
 statuses:
   Todo:
@@ -12,7 +10,7 @@ statuses:
     description: Under way.
     open: true
   Review:
-    description: Done by one agent and being checked by another.
+    description: Completed and awaiting review.
     open: true
   Blocked:
     description: Waiting on something outside the task.
