@@ -5,6 +5,9 @@ collection: records/people
 template:
   path: _system/templates/records/person.md
   sha256: "a8b3bfeeaffed54a751baf8abb5b23f835bc009b1017874e2a0099d55c848ceb"
+identity:
+  properties: []
+  filename: "{title}.md"
 schema:
   type: object
   properties:
@@ -21,6 +24,7 @@ schema:
     relation:
       description: "Working relationship (report, manager, or teammate)."
       type: [string, "null"]
+      enum: [report, manager, teammate, null]
     probation_ends:
       description: "Date probation ends (YYYY-MM-DD), if applicable."
       type: [string, "null"]
@@ -45,4 +49,5 @@ schema:
       items:
         type: string
       default: [person]
+  required: [type, date_created, tags]
   additionalProperties: false

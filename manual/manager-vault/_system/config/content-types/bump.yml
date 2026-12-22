@@ -10,6 +10,9 @@ body:
     - heading: { level: 1, x-generate-const: note-link }
     - heading: { level: 2, const: Evidence }
       content: { const: "-" }
+identity:
+  properties: []
+  filename: "{title}.md"
 schema:
   type: object
   properties:
@@ -28,9 +31,11 @@ schema:
     size:
       description: "Relative significance of the bump (minor or major)."
       type: [string, "null"]
+      enum: [minor, major, null]
     tags:
       type: array
       items:
         type: string
       default: [bump]
+  required: [type, date_created, tags]
   additionalProperties: false

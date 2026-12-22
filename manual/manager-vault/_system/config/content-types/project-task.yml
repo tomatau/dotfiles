@@ -62,4 +62,11 @@ schema:
           root: projects
           base: [task]
   required: [type, date_created, status, tags]
+  anyOf:
+    - required: [phase]
+      properties:
+        phase: {type: string}
+    - required: [option]
+      properties:
+        option: {type: string}
   additionalProperties: false

@@ -5,6 +5,9 @@ collection: records/1 on 1s
 template:
   path: _system/templates/records/one-on-one.md
   sha256: "f4f6863408ca33a5848757662c2d97a53326f7365281ce3bb8d79498d1fa7797"
+identity:
+  properties: []
+  filename: "{title}.md"
 schema:
   type: object
   properties:
@@ -22,4 +25,5 @@ schema:
       items:
         type: string
       default: [one-on-one]
+  required: [type, date_created, tags]
   additionalProperties: false
