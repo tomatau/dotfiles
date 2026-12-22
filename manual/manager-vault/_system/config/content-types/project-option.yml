@@ -1,10 +1,14 @@
 version: 1
 content_type: project-option
+description: "A candidate approach, vendor, or proposal being weighed for a project phase."
 collection: projects
 placement: "*/options"
 template:
-  path: _system/templates/project-option.md
-  sha256: "bf16c6e305fddd0d7b3e0e6740b5331b0f4987d018370495cb23ac7e1315b4d1"
+  path: _system/templates/projects/project-option.md
+  sha256: "f4b3398ee6d43db010d46c9e30c9033c38c91cb35bd1fd8d4670dd3e81812acd"
+body:
+  sections:
+    - heading: { level: 1, x-generate-const: note-link }
 resources:
   option-statuses:
     kind: vocabulary
@@ -26,13 +30,12 @@ schema:
       type: string
       x-vocabulary-strict: option-statuses
       default: Considering
-    # The phase this option would serve.
     phase:
+      description: "The phase this option would serve, as a wikilink (\"[[Name]]\")."
       type: string
-      # A wikilink to the phase, as the vault writes it: "[[Name]]".
       pattern: "^\\[\\[[^\\]]+\\]\\]$"
-    # As the supplier states it, with the currency and any VAT or range.
     price:
+      description: "Cost or quote for the option, with currency and any range, when applicable."
       type: [string, "null"]
     tags:
       type: array

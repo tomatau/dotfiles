@@ -1,10 +1,27 @@
 version: 1
 content_type: project-phase
+description: "A deliverable phase within a management project, tracking status, dependencies, contributors, and complexity factors for calibration."
 collection: projects
 placement: "*/phases"
 template:
-  path: _system/templates/project-phase.md
-  sha256: "8e34ee3cd0bd581076eba12466db2b162e244978cefa21039cd64625bb3762c3"
+  path: _system/templates/projects/project-phase.md
+  sha256: "65f55c8c5480ce9a06e7a6236ba9df109fe9010bc2bc401457631c1294849110"
+body:
+  sections:
+    - heading: { level: 1, x-generate-const: note-link }
+      content:
+        const: |-
+
+          ```dataviewjs
+          await dv.view("_system/scripts/views/phaseDependencies")
+          ```
+    - heading: { level: 2, const: Evidence }
+      content: { const: "-" }
+resources:
+  phase-statuses:
+    kind: vocabulary
+    path: _system/config/vocabularies/phase-statuses.yml
+    values_key: statuses
 identity:
   properties: []
   filename: "{title}.md"
@@ -18,48 +35,73 @@ schema:
       format: date-time
       x-generate-const: local-date-time
     project:
+      description: "Wikilink to the parent project note."
       type: [string, "null"]
     period:
+      description: "Review period this phase belongs to (e.g. 2026-H1)."
       type: [string, "null"]
     status:
       type: string
+      x-vocabulary-strict: phase-statuses
       default: Todo
     solution:
+      description: "Wikilink to the option chosen for this phase, empty until one is."
       type: [string, "null"]
+      pattern: "^\\[\\[[^\\]]+\\]\\]$"
+    depends_on:
+      description: "Wikilinks to phases that must finish before this phase."
+      type: [array, "null"]
+      items:
+        type: string
+        pattern: "^\\[\\[[^\\]]+\\]\\]$"
+      default: []
     shipped:
+      description: "Date the phase shipped (YYYY-MM-DD)."
       type: [string, "null"]
     lead:
+      description: "People leading the phase."
       type: array
       default: []
     contributors:
+      description: "Primary contributors to the phase."
       type: array
       default: []
     minor_contributors:
+      description: "People who made smaller contributions to the phase."
       type: array
       default: []
     reviewers:
+      description: "People who reviewed design or implementation work."
       type: array
       default: []
     architecture_decisions:
+      description: "Notable architectural decisions made in this phase."
       type: array
       default: []
     surface_areas:
+      description: "Distinct systems or product areas touched."
       type: array
       default: []
     risks:
+      description: "Key technical, delivery, or business risks navigated."
       type: array
       default: []
     operational_load:
+      description: "Operational, migration, or rollout complexities handled."
       type: array
       default: []
     cross_teams:
+      description: "Other teams coordinated with to ship the phase."
       type: array
       default: []
     intensity_reasons:
+      description: "Reasons this phase carried extra intensity or time pressure."
       type: array
       default: []
     tags:
       type: array
+      items:
+        type: string
       x-generate-default:
         folder-tags:
           root: projects

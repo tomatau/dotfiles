@@ -1,0 +1,19 @@
+# The state of a project. `open` marks the states in which the work is still
+# live. Add values here; definitions read them from this file.
+
+statuses:
+  Idea:
+    description: Proposed, not yet started.
+    open: true
+  Active:
+    description: Being worked on.
+    open: true
+  Paused:
+    description: On hold, expected to resume.
+    open: true
+  Done:
+    description: Finished.
+    open: false
+  Dropped:
+    description: Abandoned without finishing.
+    open: false

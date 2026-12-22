@@ -1,0 +1,16 @@
+# The state of a project phase. `open` marks the states in which the work is
+# still live. Add values here; definitions read them from this file.
+
+statuses:
+  Todo:
+    description: Identified, not yet started.
+    open: true
+  Doing:
+    description: Being worked on.
+    open: true
+  Done:
+    description: Finished or settled.
+    open: false
+  Rejected:
+    description: Dropped without finishing.
+    open: false

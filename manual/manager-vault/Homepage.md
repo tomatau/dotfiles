@@ -13,7 +13,7 @@ Today's notes: `="[[daily/" + dateformat(date(today), "yyyy-MM-dd") + "|" + date
 
 ## In progress
 ```tasks
-path regex does not match /^projects\/.*\/tasks\//
+path regex does not match /^projects\//
 not done
 status.type is IN_PROGRESS
 description regex does not match /^$/i
@@ -23,7 +23,7 @@ hide created date
 
 ## My tasks
 ```tasks
-path regex does not match /^projects\/.*\/tasks\//
+path regex does not match /^projects\//
 not done
 status.type is not IN_PROGRESS
 description regex does not match /^$/i
@@ -46,7 +46,7 @@ SORT date(on) ASC
 
 ## Done Today
 ```tasks
-path regex does not match /^projects\/.*\/tasks\//
+path regex does not match /^projects\//
 done on today
 group by filename
 hide backlink
@@ -54,7 +54,7 @@ hide backlink
 
 ## Waiting for
 ```tasks
-path regex does not match /^projects\/.*\/tasks\//
+path regex does not match /^projects\//
 not done
 description regex does not match /^$/i
 tags include #waiting-for

@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/tasks")'
+    - 'file.inFolder("{{folder}}")'
     - type == "task"
 views:
   - type: kanban-view

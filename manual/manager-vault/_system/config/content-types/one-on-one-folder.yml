@@ -1,8 +1,9 @@
 version: 1
 content_type: one-on-one-folder
+description: "Folder note indexing a person's 1:1 conversations, recent meetings, and action history."
 collection: records/1 on 1s
 template:
-  path: _system/templates/one-on-one-folder.md
+  path: _system/templates/records/one-on-one-folder.md
   sha256: "1269baa6b8cee9596916b484be3e52130921837bdeb263c16c492fee20c09749"
 schema:
   type: object
@@ -11,10 +12,14 @@ schema:
       const: note
     date_created:
       type: string
+      format: date-time
       x-generate-const: local-date-time
     person:
+      description: "Wikilink to the person's profile note."
       type: [string, "null"]
     tags:
       type: array
+      items:
+        type: string
       default: [note, reports]
   additionalProperties: false

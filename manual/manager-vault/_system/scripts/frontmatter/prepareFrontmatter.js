@@ -1,7 +1,7 @@
-const GENERATORS = '_system/generators'
-const SEGMENTS_UNDER = '_system/scripts/templater/segmentsUnder.js'
-const SLUG = '_system/scripts/templater/slug.js'
 const CREATION_RULES = '_system/scripts/frontmatter/creationRules.js'
+const GENERATOR_CALL = '_system/scripts/content/generatorCall.js'
+const GENERATOR_INPUTS = '_system/scripts/content/generatorInputs.js'
+const LOAD_GENERATORS = '_system/scripts/content/loadGenerators.js'
 
 // A new note's frontmatter, from its content type. A field with no value stays
 // empty for the writer to complete, as the templates always have.
@@ -11,38 +11,21 @@ module.exports = async function prepareFrontmatter(
   values = {},
   loadModule,
 ) {
-  const rules = (await loadModule(CREATION_RULES))(contentType)
-  const generators = await loadGenerators(contentType.id, rules, loadModule)
-  const inputs = await generatorInputs(tp, loadModule)
+  const generatorCall = await loadModule(GENERATOR_CALL)
+  const rules = (await loadModule(CREATION_RULES))(contentType, generatorCall)
+  const calls = Object.entries(rules)
+    .filter(([, rule]) => rule?.generated)
+    .map(([name, rule]) => ({
+      where: `${contentType.id}.${name}`,
+      generator: rule.generator,
+    }))
+  const generators = await (
+    await loadModule(LOAD_GENERATORS)
+  )(calls, loadModule)
+  const inputs = await (
+    await loadModule(GENERATOR_INPUTS)
+  )(tp, contentType, loadModule)
   return assemble(contentType.id, rules, { generators, inputs, values })
-}
-
-// What a generator can use, backed by Obsidian. Generators get no file access.
-async function generatorInputs(tp, loadModule) {
-  const segmentsUnder = await loadModule(SEGMENTS_UNDER)
-  return {
-    formatLocalTime: format => tp.date.now(format),
-    segmentsUnder: root => segmentsUnder(tp, root),
-    slug: await loadModule(SLUG),
-  }
-}
-
-async function loadGenerators(contentType, rules, loadModule) {
-  const generators = {}
-  for (const [name, rule] of Object.entries(rules)) {
-    if (!rule?.generated || Object.hasOwn(generators, rule.generator)) continue
-    try {
-      generators[rule.generator] = await loadModule(
-        `${GENERATORS}/${rule.generator}.js`,
-      )
-    } catch (cause) {
-      throw new Error(
-        `${contentType}.${name}: generator "${rule.generator}": ${cause.message}`,
-        { cause },
-      )
-    }
-  }
-  return generators
 }
 
 function assemble(contentType, rules, context) {

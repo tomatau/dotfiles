@@ -15,7 +15,7 @@ const addProjectSection = async ({ app, quickAddApi, obsidian }) => {
     .sort()
   const missing = sections.filter(
     section =>
-      !overview.includes(sectionLink(section)) ||
+      !overview.includes(sectionLink(project.path, section)) ||
       !vault.getAbstractFileByPath(
         `${project.path}/${section}/${section}.base`,
       ),
@@ -32,13 +32,13 @@ const addProjectSection = async ({ app, quickAddApi, obsidian }) => {
   const hasPreview = obsidian
     .parseYaml(await vault.read(base))
     .views?.some(view => view.name === 'Preview')
-  const preview = hasPreview
-    ? `\n\n![[./${section}/${section}.base#Preview]]`
-    : ''
+  const basePath = `${folder}/${section}.base`
+  const preview = hasPreview ? `\n\n![[${basePath}#Preview]]` : ''
+  const link = sectionLink(project.path, section)
   await vault.process(project.note, text =>
-    text.includes(sectionLink(section))
+    text.includes(link)
       ? text
-      : `${text.trimEnd()}\n\n## ${sectionLink(section)}${preview}\n`,
+      : `${text.trimEnd()}\n\n## ${link}${preview}\n`,
   )
   new obsidian.Notice(`Added ${section} to ${project.name}.`)
 }
@@ -51,12 +51,13 @@ const ensureSectionBase = async (vault, folder, section) => {
   const template = await vault.adapter.read(
     `${SECTION_TEMPLATES}/${section}.base`,
   )
-  return vault.create(path, template)
+  const content = template.replaceAll('{{folder}}', () => folder)
+  return vault.create(path, content)
 }
 
-const sectionLink = section => {
+const sectionLink = (projectPath, section) => {
   const label = section[0].toUpperCase() + section.slice(1)
-  return `[[./${section}/${section}.base|${label}]]`
+  return `[[${projectPath}/${section}/${section}.base|${label}]]`
 }
 
 const chooseProject = async (app, quickAddApi) => {

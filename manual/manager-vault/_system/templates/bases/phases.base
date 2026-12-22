@@ -1,11 +1,15 @@
 filters:
   and:
-    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/phases")'
+    - 'file.inFolder("{{folder}}")'
     - type == "phase"
+formulas:
+  # Marks a phase waiting on another phase that isn't Done, so the board dims it.
+  dim: 'if(depends_on && list(depends_on).filter(value.asFile().properties.status != "Done").length > 0, html("<span class=\"bases-row-dim\"></span>"), "")'
 views:
   - type: kanban-view
     name: Phases
     order:
+      - formula.dim
       - file.name
       - lead
       - contributors

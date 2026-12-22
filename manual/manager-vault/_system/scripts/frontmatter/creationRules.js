@@ -11,7 +11,10 @@ const KEYWORDS = {
 }
 
 // Each property's creation rule, or null when the caller or writer fills it.
-module.exports = function creationRules({ id, path, definition }) {
+module.exports = function creationRules(
+  { id, path, definition },
+  generatorCall,
+) {
   const properties = definition?.schema?.properties
   if (typeof properties !== 'object' || properties === null) {
     throw new Error(`${path}: expected schema.properties to be a mapping`)
@@ -19,12 +22,12 @@ module.exports = function creationRules({ id, path, definition }) {
   return Object.fromEntries(
     Object.entries(properties).map(([name, schema]) => [
       name,
-      creationRule(`${id}.${name}`, schema),
+      creationRule(`${id}.${name}`, schema, generatorCall),
     ]),
   )
 }
 
-function creationRule(where, schema) {
+function creationRule(where, schema, generatorCall) {
   const keywords = Object.keys(KEYWORDS).filter(keyword =>
     Object.hasOwn(schema, keyword),
   )
@@ -38,18 +41,4 @@ function creationRule(where, schema) {
   return rule.generated
     ? { ...rule, ...generatorCall(where, keyword, rule.value) }
     : rule
-}
-
-// A generator is named alone, or as the one key of a mapping to its arguments.
-function generatorCall(where, keyword, value) {
-  if (typeof value === 'string') return { generator: value }
-  const entries =
-    typeof value === 'object' && value !== null ? Object.entries(value) : []
-  if (entries.length !== 1) {
-    throw new Error(
-      `${where}: ${keyword} expects a generator name, or one name mapped to its arguments`,
-    )
-  }
-  const [[generator, args]] = entries
-  return { generator, args }
 }

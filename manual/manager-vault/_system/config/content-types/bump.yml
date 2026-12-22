@@ -1,9 +1,15 @@
 version: 1
 content_type: bump
+description: "A notable standalone contribution or impact item outside project phases, tracked by person and review period."
 collection: records/people
 template:
-  path: _system/templates/bump.md
-  sha256: "7c1b26484c0f2be79f190a4459b1e162fbf12a15cb3df619386aed615aa513bb"
+  path: _system/templates/records/bump.md
+  sha256: "732a59a7c44ade0f482acdc430c6fee8adf4ec8eec95ef5415d41beb94cd7ab7"
+body:
+  sections:
+    - heading: { level: 1, x-generate-const: note-link }
+    - heading: { level: 2, const: Evidence }
+      content: { const: "-" }
 schema:
   type: object
   properties:
@@ -11,14 +17,20 @@ schema:
       const: bump
     date_created:
       type: string
+      format: date-time
       x-generate-const: local-date-time
     person:
+      description: "Wikilink to the person's profile note."
       type: [string, "null"]
     period:
+      description: "Review period this bump belongs to (e.g. 2026-H1)."
       type: [string, "null"]
     size:
+      description: "Relative significance of the bump (minor or major)."
       type: [string, "null"]
     tags:
       type: array
+      items:
+        type: string
       default: [bump]
   additionalProperties: false

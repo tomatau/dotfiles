@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/options")'
+    - 'file.inFolder("{{folder}}")'
     - type == "option"
 properties:
   note.price:

@@ -1,0 +1,9 @@
+{
+  "id": "base-path-renamer",
+  "name": "Base Path Renamer",
+  "version": "1.0.0",
+  "minAppVersion": "1.9.0",
+  "description": "Rewrites baked vault-path prefixes in .base files when a file or folder is renamed or moved, so folder filters (file.inFolder, file.folder ==) keep pointing at the right location.",
+  "author": "tomatao",
+  "isDesktopOnly": false
+}

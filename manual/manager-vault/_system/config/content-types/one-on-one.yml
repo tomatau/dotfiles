@@ -1,8 +1,9 @@
 version: 1
 content_type: one-on-one
+description: "Dated 1:1 conversation note with previous actions, prep, notes, summary, and follow-up actions."
 collection: records/1 on 1s
 template:
-  path: _system/templates/one-on-one.md
+  path: _system/templates/records/one-on-one.md
   sha256: "f4f6863408ca33a5848757662c2d97a53326f7365281ce3bb8d79498d1fa7797"
 schema:
   type: object
@@ -11,10 +12,14 @@ schema:
       const: one-on-one
     date_created:
       type: string
+      format: date-time
       x-generate-const: local-date-time
     person:
+      description: "Wikilink to the person's profile note."
       type: [string, "null"]
     tags:
       type: array
+      items:
+        type: string
       default: [one-on-one]
   additionalProperties: false

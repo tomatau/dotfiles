@@ -6,51 +6,51 @@
   "file_templates": [
     {
       "regex": "^daily/",
-      "template": "_system/templates/daily.md"
+      "template": "_system/templates/daily/daily.md"
     },
     {
       "regex": "^projects/[^/]+\\.md$",
-      "template": "_system/templates/management-project.md"
+      "template": "_system/templates/projects/management-project.md"
     },
     {
       "regex": "^projects/[^/]+/context/[^/]+\\.md$",
-      "template": "_system/templates/project-context.md"
+      "template": "_system/templates/projects/project-context.md"
     },
     {
       "regex": "^projects/[^/]+/phases/[^/]+\\.md$",
-      "template": "_system/templates/project-phase.md"
+      "template": "_system/templates/projects/project-phase.md"
     },
     {
       "regex": "^projects/[^/]+/tasks/[^/]+\\.md$",
-      "template": "_system/templates/project-task.md"
+      "template": "_system/templates/projects/project-task.md"
     },
     {
       "regex": "^projects/[^/]+/options/[^/]+\\.md$",
-      "template": "_system/templates/project-option.md"
+      "template": "_system/templates/projects/project-option.md"
     },
     {
       "regex": "^projects/[^/]+/ideas/[^/]+\\.md$",
-      "template": "_system/templates/project-idea.md"
+      "template": "_system/templates/projects/project-idea.md"
     },
     {
       "regex": "^records/credentials/[^/]+\\.md$",
-      "template": "_system/templates/credential.md"
+      "template": "_system/templates/records/credential.md"
     },
     {
       "regex": "^records/people/[^/]+\\.md$",
-      "template": "_system/templates/person.md"
+      "template": "_system/templates/records/person.md"
     },
     {
       "regex": "^records/people/[^/]+/bumps/[^/]+\\.md$",
-      "template": "_system/templates/bump.md"
+      "template": "_system/templates/records/bump.md"
     },
     {
       "regex": "^records/1 on 1s/[^/]+\\.md$",
-      "template": "_system/templates/one-on-one-folder.md"
+      "template": "_system/templates/records/one-on-one-folder.md"
     },
     {
       "regex": "^records/1 on 1s/[^/]+/[^/]+\\.md$",
-      "template": "_system/templates/one-on-one.md"
+      "template": "_system/templates/records/one-on-one.md"
     }
   ]
 }

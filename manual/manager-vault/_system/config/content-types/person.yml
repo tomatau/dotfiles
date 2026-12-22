@@ -1,8 +1,9 @@
 version: 1
 content_type: person
+description: "Profile note for a report, manager, or teammate, linking to their companion notes, phases, bumps, and meetings."
 collection: records/people
 template:
-  path: _system/templates/person.md
+  path: _system/templates/records/person.md
   sha256: "a8b3bfeeaffed54a751baf8abb5b23f835bc009b1017874e2a0099d55c848ceb"
 schema:
   type: object
@@ -11,16 +12,22 @@ schema:
       const: person
     date_created:
       type: string
+      format: date-time
     company:
       type: [string, "null"]
     role:
+      description: "Job title or role (e.g. Senior Engineer, Product Lead)."
       type: [string, "null"]
     relation:
+      description: "Working relationship (report, manager, or teammate)."
       type: [string, "null"]
     probation_ends:
+      description: "Date probation ends (YYYY-MM-DD), if applicable."
       type: [string, "null"]
     aliases:
       type: [array, "null"]
+      items:
+        type: string
     email:
       type: [string, "null"]
     linkedin:
@@ -35,5 +42,7 @@ schema:
       type: [string, "null"]
     tags:
       type: array
+      items:
+        type: string
       default: [person]
   additionalProperties: false
