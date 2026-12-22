@@ -1,6 +1,6 @@
 filters:
   and:
-    - 'file.folder == if(this.file.ext == "base", this.file.folder, this.file.folder + "/context")'
+    - 'file.inFolder("{{folder}}")'
     - type == "context"
 properties:
   note.summary:

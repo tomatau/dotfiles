@@ -1,10 +1,14 @@
 version: 1
 content_type: project-context
+description: "Background a project relies on, such as requirements, constraints, a shortlist, or a checklist."
 collection: projects
 placement: "*/context"
 template:
-  path: _system/templates/project-context.md
-  sha256: "799605ef94661db0bfe1c3bbc99b8933057c2fa4ac1a1cf2adaf5678f6f601fa"
+  path: _system/templates/projects/project-context.md
+  sha256: "ac661bd8028b6519c1fb821060534ac8f8b096e8773470075dc94ae1d36b0667"
+body:
+  sections:
+    - heading: { level: 1, x-generate-const: note-link }
 resources:
   context-statuses:
     kind: vocabulary
@@ -26,12 +30,12 @@ schema:
       type: string
       x-vocabulary-strict: context-statuses
       default: Active
-    # The phase this background serves; empty for the project as a whole.
     phase:
+      description: "The phase this background serves, as a link to a phase note. Empty for the project as a whole."
       type: [string, "null"]
       pattern: "^\\[\\[[^\\]]+\\]\\]$"
-    # One line on what the note holds, shown on the project board.
     summary:
+      description: "One line on what the note holds, shown on the project board."
       type: [string, "null"]
     tags:
       type: array

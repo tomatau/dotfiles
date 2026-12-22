@@ -1,0 +1,28 @@
+/* Dim Bases table rows marked by a formula.dim html() span */
+.bases-tr:has(.bases-row-dim) {
+  opacity: 0.4;
+}
+
+/* Collapse the marker column so it doesn't take space */
+.bases-view [data-property="formula.dim"] {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.bases-view [data-property="formula.dim"] .bases-table-header-resizer {
+  display: none !important;
+}
+
+/* Dim kanban cards marked the same way, and hide the marker's own row */
+.obk-card:has(.bases-row-dim) {
+  opacity: 0.4;
+}
+
+.obk-card-property[data-label="formula.dim"] {
+  display: none;
+}

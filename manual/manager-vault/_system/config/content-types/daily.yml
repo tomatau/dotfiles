@@ -1,8 +1,9 @@
 version: 1
 content_type: daily
+description: "Daily note capturing recap, priorities, working notes, tasks due, and meetings."
 collection: daily
 template:
-  path: _system/templates/daily.md
+  path: _system/templates/daily/daily.md
   sha256: "12f9c4c3d9ff33b416ac5c7629661ec927355a4a623590b52778836e2c0be7a5"
 schema:
   type: object
@@ -11,8 +12,11 @@ schema:
       const: daily
     date_created:
       type: string
+      format: date-time
       x-generate-const: local-date-time
     tags:
       type: array
+      items:
+        type: string
       default: [daily]
   additionalProperties: false

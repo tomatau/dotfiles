@@ -19,9 +19,9 @@ module.exports = async (tp, vault, { definition }) => {
       if (!existing) {
         const source = vault.getFileByPath(template)
         if (!source) throw new Error(`Missing layout template: ${template}`)
-        contents = await vault.read(source)
+        contents = (await vault.read(source)).replaceAll('{{folder}}', () => folder)
       }
-      files.push({ name, filename, relative, destination, existing, contents })
+      files.push({ destination, existing, contents })
     }
   }
 
@@ -32,15 +32,6 @@ module.exports = async (tp, vault, { definition }) => {
   for (const file of files) {
     if (!file.existing) await vault.create(file.destination, file.contents)
   }
-
-  return files
-    .filter(file => file.filename.endsWith('.base'))
-    .map(file => {
-      const label = file.name[0].toUpperCase() + file.name.slice(1)
-      const base = `./${file.relative}`
-      return `## [[${base}|${label}]]\n\n![[${base}#Preview]]`
-    })
-    .join('\n\n')
 }
 
 function pathSegment(name) {

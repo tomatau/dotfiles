@@ -1,10 +1,14 @@
 version: 1
 content_type: project-task
+description: "An actionable task belonging to a project phase or option, optionally depending on other tasks."
 collection: projects
 placement: "*/tasks"
 template:
-  path: _system/templates/project-task.md
-  sha256: "0ea78aeff0b7bb24101e7a2c02c48701fd1363424599f07749415cd2e4265299"
+  path: _system/templates/projects/project-task.md
+  sha256: "17a6c8cec1d9c62220364f493760333eaab1c33e90104690816c4557ac5b674b"
+body:
+  sections:
+    - heading: { level: 1, x-generate-const: note-link }
 resources:
   task-statuses:
     kind: vocabulary
@@ -31,12 +35,24 @@ schema:
       x-vocabulary-strict: task-statuses
       default: Todo
     phase:
+      description: "Wikilink to the phase this task serves."
       type: [string, "null"]
+      pattern: "^\\[\\[[^\\]]+\\]\\]$"
     size:
+      description: "Relative effort size from the task-sizes vocabulary."
       type: [string, "null"]
       x-vocabulary-strict: task-sizes
     option:
+      description: "Wikilink to the option this task serves, if tied to a specific option."
       type: [string, "null"]
+      pattern: "^\\[\\[[^\\]]+\\]\\]$"
+    depends_on:
+      description: "Wikilinks to tasks that must finish before this task."
+      type: [array, "null"]
+      items:
+        type: string
+        pattern: "^\\[\\[[^\\]]+\\]\\]$"
+      default: []
     tags:
       type: array
       items:

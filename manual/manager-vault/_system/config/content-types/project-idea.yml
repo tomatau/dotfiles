@@ -1,10 +1,14 @@
 version: 1
 content_type: project-idea
+description: "An unvetted idea or future direction for a project or one of its phases."
 collection: projects
 placement: "*/ideas"
 template:
-  path: _system/templates/project-idea.md
-  sha256: "9f4f5cf0c5d1e402c08f1be2f6e54c22620da9478d6843dc6934aa9d38bd92b7"
+  path: _system/templates/projects/project-idea.md
+  sha256: "a73b9e2916ad0309d03cbe4906366f3ac0777b13b24ab89ca86cfa3c739e81cb"
+body:
+  sections:
+    - heading: { level: 1, x-generate-const: note-link }
 resources:
   idea-statuses:
     kind: vocabulary
@@ -26,8 +30,8 @@ schema:
       type: string
       x-vocabulary-strict: idea-statuses
       default: Idea
-    # The phase this idea serves; empty for the project as a whole.
     phase:
+      description: "The phase this idea serves, as a link to a phase note. Empty for the project as a whole."
       type: [string, "null"]
       pattern: "^\\[\\[[^\\]]+\\]\\]$"
     tags:
