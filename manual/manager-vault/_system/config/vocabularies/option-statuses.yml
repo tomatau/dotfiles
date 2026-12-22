@@ -12,3 +12,6 @@ statuses:
   Rejected:
     description: Ruled out.
     open: false
+  Expired:
+    description: Lapsed before it was taken up, such as a quote past its validity date.
+    open: false

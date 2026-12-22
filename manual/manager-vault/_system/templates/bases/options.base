@@ -18,6 +18,7 @@ views:
         - Considering
         - Chosen
         - Rejected
+        - Expired
     columnColors:
       note.status: {}
     wrapPropertyValues: true

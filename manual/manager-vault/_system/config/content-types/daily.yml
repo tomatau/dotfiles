@@ -5,6 +5,9 @@ collection: daily
 template:
   path: _system/templates/daily/daily.md
   sha256: "12f9c4c3d9ff33b416ac5c7629661ec927355a4a623590b52778836e2c0be7a5"
+identity:
+  properties: []
+  filename: "{title}.md"
 schema:
   type: object
   properties:
@@ -19,4 +22,5 @@ schema:
       items:
         type: string
       default: [daily]
+  required: [type, date_created, tags]
   additionalProperties: false
